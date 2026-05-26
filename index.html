@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Life Matrix Ultimate V13 - Multi AI Expert System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{--bg:#050712;--panel:rgba(15,23,45,.94);--line:rgba(255,255,255,.12);--text:#eef5ff;--muted:#aebbdc;--blue:#69d2ff;--green:#66f0aa;--red:#ff6075;--yellow:#ffd166;--purple:#a98bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,rgba(105,210,255,.25),transparent 28%),radial-gradient(circle at 90% 0,rgba(169,139,255,.20),transparent 30%),#050712;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body.geo{--blue:#ff9f43;--purple:#ff6075}body.ai{--blue:#00f5d4;--purple:#a98bff}body.fire{--blue:#66f0aa;--purple:#ffd166}body.collapse{--blue:#ff6075;--purple:#ffd166}
+header{position:sticky;top:0;z-index:10;background:rgba(5,7,18,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px 18px}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-weight:1000;letter-spacing:.08em}.logo span{color:var(--blue)}.badge{display:inline-block;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);font-size:12px;color:#dbe6ff;margin-left:6px}.modebar{display:flex;gap:8px;overflow:auto;margin-top:12px}.mode{padding:8px 12px;border-radius:999px;background:#0c1430;border:1px solid var(--line);cursor:pointer;font-size:13px;white-space:nowrap}.mode.on{background:linear-gradient(135deg,rgba(105,210,255,.25),rgba(169,139,255,.22));outline:1px solid rgba(105,210,255,.4)}
+main{max-width:1680px;margin:auto;padding:18px;display:grid;grid-template-columns:460px 1fr;gap:18px}@media(max-width:1100px){main{grid-template-columns:1fr}header{position:static}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 24px 80px rgba(0,0,0,.34)}h2{margin:0 0 14px}h3{font-size:15px;border-left:4px solid var(--blue);padding-left:8px;margin:18px 0 8px;color:#dce8ff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.grid{grid-template-columns:1fr}}label{display:block;font-size:12px;color:#ccdaf7;margin:8px 0 4px}input,select{width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#090f24;color:var(--text)}input::placeholder{color:#52607f}button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;font-weight:900;cursor:pointer}.sub{background:#121b36;border:1px solid var(--line)}.mini{padding:9px;margin:0}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.empty{border:1px dashed rgba(255,255,255,.22);border-radius:16px;padding:16px;text-align:center;color:var(--muted);background:rgba(255,255,255,.03);font-size:13px}.small{font-size:12px;color:var(--muted);margin-top:8px}.warn{color:var(--yellow);font-weight:900}.errorBox{border-left:5px solid var(--red);background:#180b17;border-radius:14px;padding:12px;margin-top:10px}.okBox{border-left:5px solid var(--green);background:#0b1813;border-radius:14px;padding:12px;margin-top:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tab{padding:8px 12px;border-radius:999px;background:#0c1430;border:1px solid var(--line);cursor:pointer;font-size:13px}.tab.active{background:linear-gradient(135deg,rgba(105,210,255,.25),rgba(169,139,255,.20));outline:1px solid rgba(105,210,255,.35)}.content{display:none}.content.active{display:block}.ticker{padding:10px 12px;background:#080d1e;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;color:#dce8ff}.ticker span{color:var(--yellow);font-weight:900}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}@media(max-width:920px){.kpis{grid-template-columns:repeat(2,1fr)}}.box{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:18px;padding:13px;min-height:82px}.box small{display:block;color:var(--muted);font-size:12px}.box b{display:block;font-size:22px}.note{font-size:11px;color:#c7d5f4}.rank{font-size:42px;font-weight:1000;color:var(--blue);line-height:1}.meter{height:8px;background:#070c1b;border-radius:999px;overflow:hidden;margin-top:8px}.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green))}
+.dash{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}@media(max-width:960px){.dash{grid-template-columns:1fr}}.chart{background:#070c1b;border:1px solid var(--line);border-radius:18px;padding:12px}canvas{width:100%;height:285px;display:block}.multi{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:960px){.multi{grid-template-columns:1fr}}.timeline{display:flex;gap:4px;align-items:end;height:92px;padding:8px;background:#070c1b;border:1px solid var(--line);border-radius:14px;overflow:hidden}.tick{flex:1;min-width:4px;border-radius:4px 4px 0 0}.phaseMap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.phase{background:#0a1128;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.phase b{display:block;color:var(--blue)}.iconRow{display:flex;gap:8px;flex-wrap:wrap}.icon{padding:7px 9px;border-radius:999px;background:#0b1430;border:1px solid var(--line);font-size:12px}.event{border-left:5px solid var(--blue);background:#0b1430;border-radius:14px;padding:11px;margin:9px 0}.good{border-left-color:var(--green)}.bad{border-left-color:var(--red)}.warn{border-left-color:var(--yellow)}.news{border-left-color:var(--purple)}.special{border-left-color:#00f5d4}.log{max-height:650px;overflow:auto}.eventTop{display:flex;justify-content:space-between}.year{color:var(--blue);font-weight:900}.pill{font-size:11px;padding:3px 8px;border-radius:999px;background:#1b2853}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{border-bottom:1px solid var(--line);padding:8px;text-align:left;white-space:nowrap}.table th{color:#cbd8f6}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">LIFE MATRIX <span>ULTIMATE V13 MULTI AI</span></div><div><span class="badge">Blank Start</span><span class="badge">Visual UI</span><span class="badge" id="runBadge">未実行</span></div></div><div class="modebar" id="modebar"></div></header>
+<main>
+<aside class="panel">
+<h2>初期条件入力</h2><div class="empty">初期値は空欄です。<br>未入力は標準値で補完されます。</div>
+
+
+<h3>依存・嗜好システム</h3>
+<div class="grid">
+  <div>
+    <label>ギャンブル傾向</label>
+    <select id="gambling">
+      <option value="none">やらない</option>
+      <option value="light">たまに遊ぶ</option>
+      <option value="normal">定期的にやる</option>
+      <option value="heavy">かなりやる</option>
+      <option value="addict">依存傾向</option>
+    </select>
+  </div>
+  <div>
+    <label>飲酒量</label>
+    <select id="alcohol">
+      <option value="none">飲まない</option>
+      <option value="light">週1〜2程度</option>
+      <option value="normal">普通</option>
+      <option value="heavy">かなり飲む</option>
+      <option value="daily">毎日大量飲酒</option>
+    </select>
+  </div>
+</div>
+<h3>運・宝くじシステム</h3>
+<div class="grid">
+  <div>
+    <label>宝くじ購入傾向</label>
+    <select id="lotteryStyle">
+      <option value="none">買わない</option>
+      <option value="light">たまに買う</option>
+      <option value="normal">定期購入</option>
+      <option value="heavy">かなり買う</option>
+      <option value="addict">依存傾向</option>
+    </select>
+  </div>
+  <div>
+    <label>人生運パラメータ</label>
+    <select id="luckType">
+      <option value="normal">普通</option>
+      <option value="good">強運</option>
+      <option value="chaos">波乱万丈</option>
+      <option value="bad">不運</option>
+    </select>
+  </div>
+</div>
+<h3>APIモード</h3>
+<div class="grid">
+  <div>
+    <label>API使用</label>
+    <select id="apiMode">
+      <option value="off">APIなしモード</option>
+      <option value="openai">OpenAI APIモード</option>
+    </select>
+  </div>
+  <div>
+    <label>モデル</label>
+    <select id="apiModel">
+      <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+      <option value="gpt-4.1">gpt-4.1</option>
+      <option value="gpt-4o-mini">gpt-4o-mini</option>
+    </select>
+  </div>
+</div>
+<div class="grid">
+  <div>
+    <label>AIキャラクター</label>
+    <select id="advisorMode">
+      <option value="council">AIアドバイザー会議</option>
+      <option value="fp">堅実FP先生</option>
+      <option value="investor">攻めの投資家</option>
+      <option value="career">キャリア戦略家</option>
+      <option value="life">人生メンター</option>
+      <option value="hardcore">辛口監査役</option>
+      <option value="toxic_fp">毒舌FP</option>
+      <option value="geo">地政学アナリスト</option>
+      <option value="fire_maniac">FIRE狂</option>
+      <option value="bubble">バブル世代</option>
+      <option value="gambler">破滅型ギャンブラー</option>
+      <option value="startup">超ポジティブ起業家</option>
+<option value="doctor">健康アナリスト</option>
+<option value="psychology">心理分析官</option>
+<option value="economist">マクロ経済分析官</option>
+    </select>
+  </div>
+  <div>
+    <label>口調</label>
+    <select id="advisorTone">
+      <option value="friendly">やさしく現実的</option>
+      <option value="technical">専門用語多め</option>
+      <option value="dramatic">ゲーム実況風</option>
+      <option value="strict">かなり辛口</option>
+    </select>
+  </div>
+</div>
+<label>OpenAI APIキー</label>
+<input id="apiKey" type="password" placeholder="sk-... ここに入力。HTMLには保存されません">
+<div class="small">APIキーは自動で前後スペース・改行・Bearer・引用符を除去します。公開ページにキーを埋め込まないでください。</div>
+<div class="row">
+  <button class="mini sub" type="button" onclick="testApiConnection()">API接続テスト</button>
+  <button class="mini sub" type="button" onclick="showLocalHelp()">ローカル起動方法</button>
+</div>
+<div id="apiDebug" class="small"></div>
+<div class="row"><button class="mini sub" onclick="sample()">サンプル値</button><button class="mini sub" onclick="clearInputs()">全クリア</button></div>
+<h3>基本</h3><div class="grid">
+<div><label>現在年齢</label><input id="age" type="number" placeholder="例:35"></div><div><label>終了年齢</label><input id="endAge" type="number" placeholder="例:85"></div>
+<div><label>地域</label><select id="area"><option value="">未選択</option>
+<optgroup label="都市圏タイプ">
+<option value="urban">大都市圏</option>
+<option value="osaka">大阪近郊</option>
+<option value="local">地方都市</option>
+<option value="rural">郊外・田舎</option>
+</optgroup>
+<optgroup label="北海道・東北">
+<option value="hokkaido">北海道</option>
+<option value="aomori">青森県</option>
+<option value="iwate">岩手県</option>
+<option value="miyagi">宮城県</option>
+<option value="akita">秋田県</option>
+<option value="yamagata">山形県</option>
+<option value="fukushima">福島県</option>
+</optgroup>
+<optgroup label="関東">
+<option value="ibaraki">茨城県</option>
+<option value="tochigi">栃木県</option>
+<option value="gunma">群馬県</option>
+<option value="saitama">埼玉県</option>
+<option value="chiba">千葉県</option>
+<option value="tokyo">東京都</option>
+<option value="kanagawa">神奈川県</option>
+</optgroup>
+<optgroup label="中部">
+<option value="niigata">新潟県</option>
+<option value="toyama">富山県</option>
+<option value="ishikawa">石川県</option>
+<option value="fukui">福井県</option>
+<option value="yamanashi">山梨県</option>
+<option value="nagano">長野県</option>
+<option value="gifu">岐阜県</option>
+<option value="shizuoka">静岡県</option>
+<option value="aichi">愛知県</option>
+</optgroup>
+<optgroup label="近畿">
+<option value="mie">三重県</option>
+<option value="shiga">滋賀県</option>
+<option value="kyoto">京都府</option>
+<option value="osaka_pref">大阪府</option>
+<option value="hyogo">兵庫県</option>
+<option value="nara">奈良県</option>
+<option value="wakayama">和歌山県</option>
+</optgroup>
+<optgroup label="中国・四国">
+<option value="tottori">鳥取県</option>
+<option value="shimane">島根県</option>
+<option value="okayama">岡山県</option>
+<option value="hiroshima">広島県</option>
+<option value="yamaguchi">山口県</option>
+<option value="tokushima">徳島県</option>
+<option value="kagawa">香川県</option>
+<option value="ehime">愛媛県</option>
+<option value="kochi">高知県</option>
+</optgroup>
+<optgroup label="九州・沖縄">
+<option value="fukuoka">福岡県</option>
+<option value="saga">佐賀県</option>
+<option value="nagasaki">長崎県</option>
+<option value="kumamoto">熊本県</option>
+<option value="oita">大分県</option>
+<option value="miyazaki">宮崎県</option>
+<option value="kagoshima">鹿児島県</option>
+<option value="okinawa">沖縄県</option>
+</optgroup></select></div>
+<div><label>家族</label><select id="family"><option value="">未選択</option>
+<option value="single">独身</option>
+<option value="married">既婚</option>
+<option value="kids1">既婚・子1人</option>
+<option value="kids2">既婚・子2人</option>
+<option value="kids3">既婚・子3人以上</option>
+<option value="divorced0">バツイチ・子なし</option>
+<option value="divorced1">バツイチ・子あり/養育費あり</option>
+<option value="divorced2">バツニ・子なし</option>
+<option value="divorced2kids">バツニ・子あり/養育費あり</option>
+<option value="single_parent1">シングル親・子1人</option>
+<option value="single_parent2">シングル親・子2人以上</option>
+<option value="remarried">再婚</option>
+<option value="remarried_kids">再婚・連れ子/実子あり</option>
+<option value="support">親扶養あり</option>
+<option value="care_double">子育て＋親介護予備軍</option></select></div>
+<div><label>住居</label><select id="housing"><option value="">未選択</option><option value="rent">賃貸</option><option value="mortgage">住宅ローン</option><option value="own">持ち家ローンなし</option><option value="parents">実家/低固定費</option></select></div>
+<div><label>職業</label><select id="job"><option value="">未選択</option>
+<optgroup label="会社員・事務・営業">
+<option value="office">一般会社員</option>
+<option value="sales">法人営業</option>
+<option value="retail_sales">販売・小売</option>
+<option value="admin">事務・総務・経理</option>
+<option value="hr">人事・採用</option>
+<option value="manager">管理職</option>
+</optgroup>
+<optgroup label="製造・技術・研究">
+<option value="manufacturing">製造業/技術営業</option>
+<option value="factory">工場作業・生産管理</option>
+<option value="mechanical">機械設計</option>
+<option value="electrical">電気・電子設計</option>
+<option value="chemical">化学・素材</option>
+<option value="quality">品質保証・品質管理</option>
+<option value="research">研究開発</option>
+<option value="construction_engineer">建設・土木技術</option>
+</optgroup>
+<optgroup label="IT・AI・クリエイティブ">
+<option value="it">IT/AI活用</option>
+<option value="engineer">ソフトウェアエンジニア</option>
+<option value="data">データサイエンティスト</option>
+<option value="security">サイバーセキュリティ</option>
+<option value="designer">デザイナー</option>
+<option value="creator">動画・映像クリエイター</option>
+<option value="game">ゲーム開発</option>
+<option value="web_marketing">Webマーケティング</option>
+</optgroup>
+<optgroup label="医療・福祉・教育">
+<option value="doctor">医師</option>
+<option value="nurse">看護師</option>
+<option value="pharma">薬剤師</option>
+<option value="care_worker">介護職</option>
+<option value="therapist">理学療法士・リハビリ</option>
+<option value="teacher">教員</option>
+<option value="childcare">保育士</option>
+<option value="university">大学・研究教育</option>
+</optgroup>
+<optgroup label="公共・金融・専門職">
+<option value="public">公務員</option>
+<option value="police_fire">警察・消防・自衛</option>
+<option value="finance">金融・銀行・証券</option>
+<option value="insurance">保険営業</option>
+<option value="accountant">会計・税理士</option>
+<option value="law">法律・士業</option>
+<option value="consultant">コンサルタント</option>
+<option value="realestate">不動産</option>
+</optgroup>
+<optgroup label="現場・物流・サービス">
+<option value="driver">運送・ドライバー</option>
+<option value="logistics">物流・倉庫</option>
+<option value="restaurant">飲食業</option>
+<option value="hotel">ホテル・観光</option>
+<option value="beauty">美容・理容</option>
+<option value="guard">警備</option>
+<option value="cleaning">清掃・ビルメン</option>
+<option value="agriculture">農業・漁業</option>
+</optgroup>
+<optgroup label="働き方特殊">
+<option value="freelance">フリーランス</option>
+<option value="owner">小規模経営者</option>
+<option value="startup_founder">スタートアップ創業者</option>
+<option value="artist">アーティスト</option>
+<option value="influencer">インフルエンサー</option>
+<option value="investor">専業投資家</option>
+<option value="parttime">パート・アルバイト</option>
+<option value="none">無職・求職中</option>
+</optgroup></select></div>
+</div>
+<h3>家計・資産</h3><div class="grid">
+<div><label>年収 万円</label><input id="income" type="number" placeholder="例:450"></div><div><label>現金 万円</label><input id="cash" type="number" placeholder="例:200"></div>
+<div><label>投資 万円</label><input id="invest" type="number" placeholder="例:100"></div><div><label>負債 万円</label><input id="debt" type="number" placeholder="例:0"></div>
+<div><label>月生活費 万円</label><input id="cost" type="number" placeholder="例:22"></div><div><label>投資率 %</label><input id="investRate" type="number" placeholder="例:10"></div>
+<div><label>保険/月 万円</label><input id="insurance" type="number" step="0.1" placeholder="例:1.0"></div><div><label>車/月 万円</label><input id="carCost" type="number" step="0.1" placeholder="例:3.0"></div>
+<div><label>住宅ローン/月 万円</label><input id="mortgage" type="number" step="0.1" placeholder="例:0"></div><div><label>副業初期力</label><input id="sidePower" type="range" min="0" max="100" value="50"></div>
+</div>
+<h3>人間パラメータ</h3><div class="grid">
+<div><label>健康</label><input id="health" type="range" min="0" max="100" value="50"></div><div><label>睡眠</label><input id="sleep" type="number" step="0.1" placeholder="例:6.5"></div>
+<div><label>運動</label><input id="exercise" type="range" min="0" max="100" value="50"></div><div><label>食生活</label><input id="diet" type="range" min="0" max="100" value="50"></div>
+<div><label>学習意欲</label><input id="learn" type="range" min="0" max="100" value="50"></div><div><label>継続力</label><input id="grit" type="range" min="0" max="100" value="50"></div>
+<div><label>リスク許容</label><input id="risk" type="range" min="0" max="100" value="50"></div><div><label>浪費傾向</label><input id="spend" type="range" min="0" max="100" value="50"></div>
+<div><label>社交性</label><input id="social" type="range" min="0" max="100" value="50"></div><div><label>メンタル耐性</label><input id="mental" type="range" min="0" max="100" value="50"></div>
+</div>
+<h3>趣味・発信</h3><div class="grid">
+<div><label>趣味</label><select id="hobby"><option value="">未選択</option>
+<option value="camera">カメラ・写真撮影</option>
+<option value="drone">ドローン空撮</option>
+<option value="car">車・チューニング</option>
+<option value="bike">バイク</option>
+<option value="cycle">自転車</option>
+<option value="travel">旅行</option>
+<option value="camp">キャンプ</option>
+<option value="hiking">登山・ハイキング</option>
+<option value="fishing">釣り</option>
+<option value="gourmet">食べ歩き・グルメ</option>
+<option value="cooking">料理</option>
+<option value="coffee">コーヒー・カフェ巡り</option>
+<option value="music">音楽鑑賞</option>
+<option value="instrument">楽器演奏</option>
+<option value="karaoke">カラオケ</option>
+<option value="movie">映画鑑賞</option>
+<option value="anime">アニメ・漫画</option>
+<option value="game_hobby">ゲーム</option>
+<option value="code">AI・個人開発</option>
+<option value="maker">電子工作・DIY</option>
+<option value="model">模型・プラモデル</option>
+<option value="art">絵・イラスト</option>
+<option value="writing">文章・小説</option>
+<option value="reading">読書</option>
+<option value="study">資格勉強</option>
+<option value="fitness">筋トレ・フィットネス</option>
+<option value="running">ランニング</option>
+<option value="sports">スポーツ</option>
+<option value="sauna">サウナ</option>
+<option value="fashion">ファッション</option>
+<option value="beauty_hobby">美容</option>
+<option value="gardening">園芸・家庭菜園</option>
+<option value="pet">ペット</option>
+<option value="collect">コレクション</option>
+<option value="idol">推し活・アイドル</option>
+<option value="investment_hobby">投資研究</option>
+<option value="volunteer">ボランティア</option>
+<option value="quiet">低コスト趣味</option></select></div>
+<div><label>SNS</label><select id="sns"><option value="">未選択</option><option value="none">なし</option><option value="light">軽く投稿</option><option value="active">積極発信</option><option value="viral">バズ狙い</option></select></div>
+</div>
+<button onclick="runSim()">ULTIMATE V13 MULTI AI 実行</button><button class="sub" onclick="runCompare()">世界線比較を実行</button><button class="sub" onclick="exportCSV()">CSV書き出し</button><div class="small">V13ではAI専門家会議、危険指数、未来予測、人生分岐点分析、専門家同士の議論風レポートを追加しました。</div>
+</aside>
+<section>
+<div class="ticker" id="ticker"><span>INFO:</span> 条件を入力、またはサンプル値を入れて実行してください。</div>
+<div class="tabs"><div class="tab active" onclick="tab('dash',this)">総合</div><div class="tab" onclick="tab('visual',this)">ビジュアル分析</div><div class="tab" onclick="tab('charts',this)">グラフ</div><div class="tab" onclick="tab('advice',this)">FP診断</div><div class="tab" onclick="tab('compare',this)">世界線比較</div><div class="tab" onclick="tab('events',this)">ログ</div><div class="tab" onclick="tab('advisor',this)">AIキャラ相談</div><div class="tab" onclick="tab('live',this)">AI実況</div><div class="tab" onclick="tab('biography',this)">人生履歴書</div><div class="tab" onclick="tab('experts',this)">AI専門家会議</div><div class="tab" onclick="tab('forecast',this)">未来予測</div><div class="tab" onclick="tab('api',this)">API分析</div><div class="tab" onclick="tab('data',this)">年次表</div></div>
+<div id="dash" class="content active"><div class="panel"><h2>総合ダッシュボード</h2><div class="kpis" id="kpis"><div class="empty" style="grid-column:1/-1">未実行です。</div></div><div class="dash"><div class="chart"><canvas id="assetChart" width="900" height="300"></canvas></div><div><div class="box"><small>人生ランク</small><div class="rank" id="rank">-</div><div class="note" id="ending">未実行</div></div><div style="height:10px"></div><div class="timeline" id="timeline"></div></div></div></div></div>
+<div id="visual" class="content"><div class="panel"><h2>ビジュアル分析</h2><div class="multi"><div class="box"><h3>人生フェーズ</h3><div class="phaseMap" id="phaseMap"></div></div><div class="box"><h3>リスクアイコン</h3><div class="iconRow" id="riskIcons"></div></div><div class="chart"><canvas id="radarChart" width="700" height="300"></canvas></div><div class="chart"><canvas id="impactChart" width="700" height="300"></canvas></div></div></div></div>
+<div id="charts" class="content"><div class="panel"><h2>多層グラフ</h2><div class="multi"><div class="chart"><canvas id="lifeChart" width="700" height="300"></canvas></div><div class="chart"><canvas id="riskChart" width="700" height="300"></canvas></div><div class="chart"><canvas id="macroChart" width="700" height="300"></canvas></div><div class="chart"><canvas id="specialChart" width="700" height="300"></canvas></div></div></div></div>
+<div id="advice" class="content"><div class="panel"><h2>FP診断 / 人生戦略レポート</h2><div class="multi" id="adviceCards"></div></div></div>
+<div id="compare" class="content"><div class="panel"><h2>世界線比較</h2><div class="multi" id="compareResult"></div></div></div>
+<div id="events" class="content"><div class="panel"><h2>人生ログ / 未来ニュース</h2><div class="log" id="log"></div></div></div>
+
+
+<div id="advisor" class="content">
+  <div class="panel">
+    <h2>AIキャラクター人生相談</h2>
+    <div id="advisorStatus" class="empty">OpenAI APIモードで実行すると、AIキャラクターがこの人生プランを検証し、会話形式でアドバイスします。</div>
+    <div class="log" id="advisorText" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<div id="live" class="content">
+  <div class="panel">
+    <h2>AI人生実況 / ニュース速報</h2>
+    <div id="liveStatus" class="empty">実行後、重要イベントをAI実況風に表示します。</div>
+    <div class="log" id="liveText" style="margin-top:14px"></div>
+  </div>
+</div>
+<div id="biography" class="content">
+  <div class="panel">
+    <h2>AI人生履歴書 / 最終総括</h2>
+    <div id="bioStatus" class="empty">実行後、85歳時点の人生履歴書・主要イベント・反省点を生成します。</div>
+    <div class="log" id="bioText" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<div id="experts" class="content">
+  <div class="panel">
+    <h2>AI専門家会議</h2>
+    <div id="expertsStatus" class="empty">複数AI人格がそれぞれの視点から人生を分析します。</div>
+    <div class="log" id="expertsText" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<div id="forecast" class="content">
+  <div class="panel">
+    <h2>AI未来予測 / 危険指数</h2>
+    <div id="forecastStatus" class="empty">未来の危険イベント・人生分岐点を表示します。</div>
+    <div class="grid" id="forecastCards" style="margin-top:14px"></div>
+    <div class="log" id="forecastText" style="margin-top:14px"></div>
+  </div>
+</div>
+<div id="api" class="content">
+  <div class="panel">
+    <h2>API分析 / AI未来診断</h2>
+    <div id="apiStatus" class="empty">APIなしモードではここに簡易診断が表示されます。OpenAI APIモードでは、AIが未来イベント・破綻要因・改善策を文章生成します。</div>
+    <div class="multi" id="apiCards" style="margin-top:14px"></div>
+  </div>
+</div>
+<div id="data" class="content"><div class="panel"><h2>年次データ</h2><div style="overflow:auto;max-height:700px"><table class="table" id="yearTable"></table></div></div></div>
+</section>
+</main>
+<script>
+const modes={fp:['FP堅実','fp'],geo:['地政学','geo'],ai:['AI未来','ai'],fire:['FIRE','fire'],startup:['起業','ai'],sns:['SNS','ai'],hard:['ハードコア','geo'],bubble:['バブル','fire'],collapse:['日本崩壊','collapse'],real:['超リアル','fp']};
+let active={fp:true,real:true}, rows=[], events=[];
+const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), yen=v=>Math.round(v).toLocaleString()+'万円', rand=(a,b)=>Math.random()*(b-a)+a, chance=p=>Math.random()<p;
+function init(){modebar.innerHTML=Object.entries(modes).map(([k,v])=>`<div class="mode ${active[k]?'on':''}" onclick="toggle('${k}',this)">${v[0]}</div>`).join('');theme()}
+function toggle(k,el){active[k]=!active[k];el.classList.toggle('on');theme()}function theme(){let k=Object.keys(active).find(k=>active[k]);document.body.className=modes[k]?.[1]||''}
+function tab(id,el){document.querySelectorAll('.content').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');el.classList.add('active')}
+function num(id,d){let v=$(id).value;return v===''?d:+v}function sel(id,d){return $(id).value||d}
+function conf(){return {age:num('age',35),endAge:num('endAge',85),income:num('income',450),cash:num('cash',150),invest:num('invest',50),debt:num('debt',0),cost:num('cost',22),investRate:num('investRate',10)/100,insurance:num('insurance',1),carCost:num('carCost',2.5),mortgage:num('mortgage',0),sidePower:num('sidePower',50),health:num('health',50),sleep:num('sleep',6.5),exercise:num('exercise',50),diet:num('diet',50),learn:num('learn',50),grit:num('grit',50),risk:num('risk',50),spend:num('spend',50),social:num('social',50),mental:num('mental',50),area:sel('area','local'),family:sel('family','single'),housing:sel('housing','rent'),job:sel('job','office'),hobby:sel('hobby','quiet'),sns:sel('sns','none'),m:{...active}}}
+function miss(){return ['age','endAge','income','cash','invest','debt','cost','investRate','insurance','carCost','mortgage','sleep','area','family','housing','job','hobby','sns'].filter(id=>$(id).value==='').length}
+function mul(c){return {inf:(c.m.collapse?2.3:1)*(c.m.geo?1.55:1)*(c.m.fp?.85:1),mkt:(c.m.bubble?1.5:1)*(c.m.fire?1.1:1)*(c.m.collapse?.7:1),vol:(c.m.bubble?1.8:1)*(c.m.geo?1.35:1)*(c.m.collapse?1.6:1),ai:(c.m.ai?1.8:1)*(c.m.real?1.1:1),event:(c.m.hard?1.55:1)*(c.m.geo?1.25:1)*(c.m.collapse?1.65:1),health:(c.m.hard?1.9:1),start:(c.m.startup?2.3:1),sns:(c.m.sns?2.2:1),safe:(c.m.fp?1.25:1)}}
+function simulate(c,variant='base'){
+
+const jobProfile={
+public:{income:1,stable:.72,ai:.78,stress:.92,retire:1.05,pension:1.12,shock:.75},police_fire:{income:1.03,stable:.82,ai:.65,stress:1.25,retire:1.08,pension:1.1,shock:.82},
+office:{income:1,stable:1,ai:1.05,stress:1,retire:1,pension:1,shock:1},admin:{income:.92,stable:.95,ai:1.1,stress:.9,retire:.95,pension:.95,shock:.95},hr:{income:.98,stable:.98,ai:.95,stress:1.02,retire:.98,pension:.98,shock:.95},manager:{income:1.25,stable:1.05,ai:.92,stress:1.22,retire:1.15,pension:1.05,shock:1.05},
+sales:{income:1.08,stable:1.15,ai:.95,stress:1.22,retire:1,pension:.95,shock:1.15},retail_sales:{income:.82,stable:1.2,ai:.92,stress:1.05,retire:.82,pension:.88,shock:1.2},
+manufacturing:{income:1.02,stable:1.08,ai:.95,stress:1.05,retire:1.02,pension:1,shock:1.12},factory:{income:.88,stable:1.08,ai:1.0,stress:1.08,retire:.9,pension:.92,shock:1.12},mechanical:{income:1.08,stable:.98,ai:.82,stress:1.05,retire:1.05,pension:1,shock:.95},electrical:{income:1.1,stable:.96,ai:.78,stress:1.05,retire:1.06,pension:1,shock:.92},chemical:{income:1.06,stable:.98,ai:.88,stress:1.03,retire:1.04,pension:1,shock:.95},quality:{income:.98,stable:.92,ai:.86,stress:.96,retire:.98,pension:.98,shock:.9},research:{income:1.08,stable:.9,ai:.75,stress:1.02,retire:1.05,pension:1,shock:.88},construction_engineer:{income:1.08,stable:1.08,ai:.78,stress:1.15,retire:1.05,pension:1,shock:1.08},
+it:{income:1.18,stable:1,ai:.62,stress:1.08,retire:1.08,pension:.98,shock:.98},engineer:{income:1.22,stable:.95,ai:.58,stress:1.08,retire:1.12,pension:.98,shock:.92},data:{income:1.28,stable:.9,ai:.52,stress:1.06,retire:1.15,pension:.98,shock:.88},security:{income:1.30,stable:.86,ai:.48,stress:1.15,retire:1.18,pension:1,shock:.86},designer:{income:1.02,stable:1.12,ai:.85,stress:1.08,retire:.98,pension:.9,shock:1.08},creator:{income:.98,stable:1.25,ai:.75,stress:1.12,retire:.9,pension:.85,shock:1.25},game:{income:1.05,stable:1.15,ai:.78,stress:1.2,retire:.98,pension:.9,shock:1.12},web_marketing:{income:1.08,stable:1.05,ai:.78,stress:1.1,retire:1,pension:.92,shock:1.05},
+doctor:{income:2.1,stable:.65,ai:.45,stress:1.35,retire:1.45,pension:1.2,shock:.62},nurse:{income:1.05,stable:.75,ai:.58,stress:1.25,retire:1.02,pension:1,shock:.75},pharma:{income:1.25,stable:.75,ai:.75,stress:.95,retire:1.1,pension:1,shock:.75},care_worker:{income:.78,stable:.92,ai:.65,stress:1.22,retire:.82,pension:.9,shock:.92},therapist:{income:.95,stable:.85,ai:.58,stress:1.02,retire:.95,pension:.92,shock:.85},teacher:{income:1.02,stable:.82,ai:.72,stress:1.18,retire:1.05,pension:1.05,shock:.82},childcare:{income:.78,stable:.95,ai:.68,stress:1.15,retire:.8,pension:.88,shock:.95},university:{income:1.12,stable:.9,ai:.62,stress:1.02,retire:1.05,pension:1,shock:.9},
+finance:{income:1.22,stable:1.05,ai:.82,stress:1.18,retire:1.12,pension:1,shock:1.05},insurance:{income:1.05,stable:1.22,ai:.95,stress:1.25,retire:.95,pension:.9,shock:1.22},accountant:{income:1.14,stable:.85,ai:.82,stress:1.08,retire:1.08,pension:.95,shock:.85},law:{income:1.35,stable:.82,ai:.72,stress:1.18,retire:1.2,pension:.95,shock:.82},consultant:{income:1.35,stable:1.12,ai:.68,stress:1.35,retire:1.1,pension:.9,shock:1.12},realestate:{income:1.18,stable:1.35,ai:.95,stress:1.18,retire:1,pension:.9,shock:1.35},
+driver:{income:.9,stable:1.25,ai:1.15,stress:1.12,retire:.88,pension:.9,shock:1.25},logistics:{income:.88,stable:1.08,ai:1.0,stress:1.05,retire:.9,pension:.9,shock:1.08},restaurant:{income:.82,stable:1.35,ai:.85,stress:1.22,retire:.82,pension:.85,shock:1.35},hotel:{income:.86,stable:1.25,ai:.88,stress:1.15,retire:.86,pension:.88,shock:1.25},beauty:{income:.88,stable:1.25,ai:.72,stress:1.08,retire:.86,pension:.85,shock:1.25},guard:{income:.78,stable:1.05,ai:.95,stress:.98,retire:.78,pension:.85,shock:1.05},cleaning:{income:.75,stable:1,ai:.85,stress:.95,retire:.75,pension:.85,shock:1},agriculture:{income:.82,stable:1.35,ai:.82,stress:1.1,retire:.82,pension:.85,shock:1.35},
+freelance:{income:1.05,stable:1.45,ai:.72,stress:1.18,retire:.75,pension:.65,shock:1.45},owner:{income:1.18,stable:1.65,ai:.78,stress:1.38,retire:.8,pension:.65,shock:1.65},startup_founder:{income:1.35,stable:1.85,ai:.55,stress:1.55,retire:.75,pension:.55,shock:1.85},artist:{income:.88,stable:1.55,ai:.78,stress:1.12,retire:.7,pension:.65,shock:1.55},influencer:{income:.98,stable:1.75,ai:.68,stress:1.32,retire:.65,pension:.55,shock:1.75},investor:{income:1.25,stable:1.9,ai:.75,stress:1.28,retire:.6,pension:.5,shock:1.9},parttime:{income:.55,stable:1.45,ai:1,stress:.92,retire:.55,pension:.65,shock:1.45},none:{income:.18,stable:1.8,ai:1,stress:1.15,retire:.3,pension:.45,shock:1.8}
+};
+const regionProfile={
+urban:{cost:1.18,wage:1.12,car:.65,disaster:1.0,medical:1.15,social:1.1,rent:1.25},osaka:{cost:1.06,wage:1.03,car:.8,disaster:1.0,medical:1.12,social:1.1,rent:1.08},local:{cost:.92,wage:.92,car:1.15,disaster:1.0,medical:.95,social:.95,rent:.85},rural:{cost:.84,wage:.82,car:1.35,disaster:1.08,medical:.82,social:.9,rent:.68},
+hokkaido:{cost:.92,wage:.9,car:1.35,disaster:1.05,medical:.9,social:.92,rent:.8},aomori:{cost:.82,wage:.8,car:1.35,disaster:1.08,medical:.82,social:.9,rent:.65},iwate:{cost:.82,wage:.82,car:1.35,disaster:1.12,medical:.82,social:.9,rent:.65},miyagi:{cost:.96,wage:.94,car:1.1,disaster:1.15,medical:1.0,social:.98,rent:.9},akita:{cost:.81,wage:.78,car:1.35,disaster:1.0,medical:.82,social:.9,rent:.62},yamagata:{cost:.83,wage:.82,car:1.35,disaster:1.0,medical:.84,social:.9,rent:.65},fukushima:{cost:.86,wage:.84,car:1.3,disaster:1.12,medical:.86,social:.9,rent:.68},
+ibaraki:{cost:.92,wage:.9,car:1.2,disaster:1.05,medical:.94,social:.95,rent:.82},tochigi:{cost:.9,wage:.88,car:1.25,disaster:1.0,medical:.92,social:.94,rent:.8},gunma:{cost:.88,wage:.86,car:1.28,disaster:1.0,medical:.9,social:.94,rent:.78},saitama:{cost:1.05,wage:1.0,car:.92,disaster:1.0,medical:1.05,social:1.03,rent:1.02},chiba:{cost:1.04,wage:1.0,car:.95,disaster:1.05,medical:1.05,social:1.03,rent:1.0},tokyo:{cost:1.28,wage:1.22,car:.45,disaster:1.0,medical:1.25,social:1.2,rent:1.45},kanagawa:{cost:1.15,wage:1.1,car:.75,disaster:1.05,medical:1.15,social:1.1,rent:1.22},
+niigata:{cost:.88,wage:.86,car:1.3,disaster:1.08,medical:.9,social:.92,rent:.75},toyama:{cost:.88,wage:.9,car:1.2,disaster:1.0,medical:.92,social:.92,rent:.78},ishikawa:{cost:.9,wage:.9,car:1.15,disaster:1.05,medical:.94,social:.94,rent:.82},fukui:{cost:.88,wage:.88,car:1.2,disaster:1.0,medical:.9,social:.92,rent:.78},yamanashi:{cost:.92,wage:.88,car:1.25,disaster:1.0,medical:.9,social:.94,rent:.82},nagano:{cost:.91,wage:.9,car:1.25,disaster:1.05,medical:.92,social:.94,rent:.82},gifu:{cost:.88,wage:.88,car:1.2,disaster:1.0,medical:.9,social:.92,rent:.78},shizuoka:{cost:.95,wage:.94,car:1.08,disaster:1.2,medical:.98,social:.96,rent:.9},aichi:{cost:1.03,wage:1.08,car:1.0,disaster:1.05,medical:1.05,social:1.02,rent:1.0},
+mie:{cost:.9,wage:.9,car:1.15,disaster:1.08,medical:.92,social:.92,rent:.82},shiga:{cost:.94,wage:.94,car:1.05,disaster:1.0,medical:.96,social:.95,rent:.88},kyoto:{cost:1.04,wage:.96,car:.9,disaster:1.0,medical:1.05,social:1.05,rent:1.02},osaka_pref:{cost:1.07,wage:1.03,car:.82,disaster:1.0,medical:1.12,social:1.1,rent:1.08},hyogo:{cost:1.02,wage:1.0,car:.95,disaster:1.05,medical:1.05,social:1.03,rent:.98},nara:{cost:.96,wage:.92,car:1.0,disaster:1.0,medical:.98,social:.96,rent:.88},wakayama:{cost:.88,wage:.84,car:1.2,disaster:1.18,medical:.88,social:.9,rent:.75},
+tottori:{cost:.82,wage:.78,car:1.28,disaster:1.0,medical:.82,social:.9,rent:.62},shimane:{cost:.82,wage:.78,car:1.28,disaster:1.0,medical:.82,social:.9,rent:.62},okayama:{cost:.91,wage:.9,car:1.1,disaster:.95,medical:.94,social:.94,rent:.82},hiroshima:{cost:.96,wage:.95,car:1.0,disaster:1.0,medical:.98,social:.98,rent:.9},yamaguchi:{cost:.88,wage:.86,car:1.2,disaster:1.0,medical:.9,social:.92,rent:.76},tokushima:{cost:.85,wage:.82,car:1.2,disaster:1.08,medical:.86,social:.9,rent:.7},kagawa:{cost:.88,wage:.86,car:1.15,disaster:.95,medical:.9,social:.92,rent:.76},ehime:{cost:.86,wage:.84,car:1.18,disaster:1.0,medical:.88,social:.9,rent:.74},kochi:{cost:.84,wage:.8,car:1.25,disaster:1.2,medical:.84,social:.9,rent:.68},
+fukuoka:{cost:1.0,wage:.98,car:.95,disaster:1.0,medical:1.04,social:1.05,rent:.96},saga:{cost:.84,wage:.8,car:1.25,disaster:.98,medical:.84,social:.9,rent:.68},nagasaki:{cost:.87,wage:.82,car:1.18,disaster:1.05,medical:.86,social:.92,rent:.72},kumamoto:{cost:.88,wage:.84,car:1.15,disaster:1.12,medical:.9,social:.94,rent:.76},oita:{cost:.86,wage:.82,car:1.2,disaster:1.0,medical:.86,social:.9,rent:.72},miyazaki:{cost:.84,wage:.8,car:1.22,disaster:1.12,medical:.84,social:.9,rent:.68},kagoshima:{cost:.85,wage:.8,car:1.25,disaster:1.18,medical:.84,social:.9,rent:.68},okinawa:{cost:.98,wage:.82,car:1.1,disaster:1.25,medical:.9,social:1.0,rent:.92}
+};
+const hobbyProfile={
+camera:{cost:42,happy:.9,social:.35,health:.05,risk:.08,sns:.45},drone:{cost:58,happy:1.0,social:.25,health:.05,risk:.18,sns:.55},car:{cost:74,happy:1.0,social:.25,health:-.05,risk:.28,sns:.35},bike:{cost:55,happy:.8,social:.25,health:.05,risk:.25,sns:.25},cycle:{cost:30,happy:.7,social:.15,health:.45,risk:.12,sns:.22},travel:{cost:68,happy:1.1,social:.35,health:.1,risk:.16,sns:.5},camp:{cost:38,happy:.85,social:.25,health:.25,risk:.13,sns:.3},hiking:{cost:24,happy:.75,social:.2,health:.55,risk:.12,sns:.25},fishing:{cost:36,happy:.65,social:.18,health:.1,risk:.1,sns:.18},gourmet:{cost:44,happy:.8,social:.35,health:-.18,risk:.05,sns:.45},cooking:{cost:20,happy:.55,social:.2,health:.25,risk:.02,sns:.25},coffee:{cost:22,happy:.5,social:.18,health:-.03,risk:.02,sns:.28},music:{cost:12,happy:.45,social:.1,health:.05,risk:.01,sns:.08},instrument:{cost:30,happy:.75,social:.25,health:.05,risk:.02,sns:.22},karaoke:{cost:18,happy:.65,social:.35,health:.02,risk:.03,sns:.1},movie:{cost:18,happy:.55,social:.1,health:-.02,risk:.01,sns:.12},anime:{cost:22,happy:.6,social:.18,health:-.03,risk:.02,sns:.18},game_hobby:{cost:28,happy:.65,social:.18,health:-.18,risk:.03,sns:.25},code:{cost:20,happy:.75,social:.1,health:-.08,risk:.02,sns:.35,skill:.85,ai:.9},maker:{cost:34,happy:.8,social:.18,health:.0,risk:.08,sns:.35,skill:.55,ai:.35},model:{cost:32,happy:.65,social:.12,health:-.05,risk:.02,sns:.18},art:{cost:24,happy:.7,social:.12,health:.05,risk:.02,sns:.3},writing:{cost:10,happy:.55,social:.05,health:.02,risk:.01,sns:.22},reading:{cost:14,happy:.5,social:.02,health:.02,risk:.01,sns:.05,skill:.25},study:{cost:18,happy:.35,social:.0,health:-.03,risk:.01,sns:.05,skill:.7,ai:.35},fitness:{cost:30,happy:.65,social:.18,health:.8,risk:.05,sns:.25},running:{cost:14,happy:.55,social:.12,health:.75,risk:.08,sns:.18},sports:{cost:28,happy:.7,social:.35,health:.55,risk:.12,sns:.2},sauna:{cost:30,happy:.65,social:.12,health:.18,risk:.03,sns:.25},fashion:{cost:46,happy:.55,social:.35,health:.0,risk:.04,sns:.45},beauty_hobby:{cost:42,happy:.6,social:.28,health:.08,risk:.03,sns:.42},gardening:{cost:18,happy:.5,social:.08,health:.25,risk:.02,sns:.12},pet:{cost:40,happy:.9,social:.15,health:.15,risk:.04,sns:.25},collect:{cost:48,happy:.65,social:.12,health:-.03,risk:.06,sns:.25},idol:{cost:70,happy:.9,social:.4,health:-.03,risk:.08,sns:.55},investment_hobby:{cost:12,happy:.45,social:.08,health:-.03,risk:.12,sns:.15,skill:.35},volunteer:{cost:10,happy:.7,social:.55,health:.18,risk:.02,sns:.08},quiet:{cost:8,happy:.35,social:.02,health:.05,risk:.01,sns:.02}
+};
+const familyProfile={
+single:{kids:false,time:0,care:false,careProb:.025,relation:.0,stress:0,childCost:0,divorceCost:0,lonely:.08},
+married:{kids:false,time:1,care:false,careProb:.03,relation:.18,stress:.03,childCost:0,divorceCost:0,lonely:-.08},
+kids1:{kids:true,time:2.2,care:false,careProb:.035,relation:.22,stress:.08,childCost:60,divorceCost:0,lonely:-.05},
+kids2:{kids:true,time:3.2,care:false,careProb:.04,relation:.25,stress:.13,childCost:120,divorceCost:0,lonely:-.04},
+kids3:{kids:true,time:4.2,care:false,careProb:.045,relation:.28,stress:.18,childCost:190,divorceCost:0,lonely:-.03},
+divorced0:{kids:false,time:.5,care:false,careProb:.03,relation:-.12,stress:.12,childCost:0,divorceCost:22,lonely:.18},
+divorced1:{kids:true,time:1.8,care:false,careProb:.035,relation:-.05,stress:.18,childCost:55,divorceCost:75,lonely:.12},
+divorced2:{kids:false,time:.7,care:false,careProb:.035,relation:-.18,stress:.18,childCost:0,divorceCost:38,lonely:.25},
+divorced2kids:{kids:true,time:2.4,care:false,careProb:.04,relation:-.12,stress:.25,childCost:90,divorceCost:110,lonely:.18},
+single_parent1:{kids:true,time:3.4,care:false,careProb:.04,relation:.05,stress:.25,childCost:85,divorceCost:0,lonely:.08},
+single_parent2:{kids:true,time:4.8,care:false,careProb:.045,relation:.08,stress:.32,childCost:155,divorceCost:0,lonely:.1},
+remarried:{kids:false,time:1.4,care:false,careProb:.035,relation:.12,stress:.1,childCost:0,divorceCost:15,lonely:-.03},
+remarried_kids:{kids:true,time:3.4,care:false,careProb:.045,relation:.12,stress:.22,childCost:145,divorceCost:45,lonely:.02},
+support:{kids:false,time:1.6,care:true,careProb:.08,relation:.02,stress:.2,childCost:0,divorceCost:0,lonely:.08},
+care_double:{kids:true,time:5.2,care:true,careProb:.11,relation:.05,stress:.35,childCost:130,divorceCost:0,lonely:.06}
+};
+let mm=mul(c);if(variant==='safe'){c={...c,investRate:Math.max(.04,c.investRate-.05),risk:Math.max(0,c.risk-25),spend:Math.max(0,c.spend-18)}}if(variant==='aggressive'){c={...c,investRate:Math.min(.45,c.investRate+.12),risk:Math.min(100,c.risk+22)}}if(variant==='skill'){c={...c,learn:Math.min(100,c.learn+18),sidePower:Math.min(100,c.sidePower+25)}}
+
+
+function addictionEngine(year,s,c,add){
+  const g=c.gambling||'none';
+  const a=c.alcohol||'none';
+
+  // Gambling
+  const gambleSpend={none:0,light:3,normal:18,heavy:65,addict:180}[g]||0;
+  s.cash-=gambleSpend;
+
+  if(g==='light'){s.happy+=0.3}
+  if(g==='normal'){s.happy+=0.5;s.stress-=0.3}
+  if(g==='heavy'){s.stress+=1.2}
+  if(g==='addict'){s.stress+=3;s.health-=1.2}
+
+  if(g!=='none' && chance(.08)){
+    const win=rand(2,120);
+    s.cash+=win;
+    s.happy+=2;
+    add('good','ギャンブル勝利イベント','一時的な勝利により高揚感が発生。','+'+Math.round(win)+'万円');
+  }
+
+  if((g==='heavy'||g==='addict') && chance(.12)){
+    const loss=rand(20,280);
+    s.cash-=loss;
+    s.stress+=6;
+    add('bad','ギャンブル大敗','大きな損失により資産と精神状態が悪化。','-'+Math.round(loss)+'万円');
+  }
+
+  if(g==='addict' && chance(.08)){
+    s.relation-=4;
+    s.stress+=8;
+    add('warn','ギャンブル依存悪化','借金・隠し事・人間関係悪化が発生。','依存悪化');
+  }
+
+  // Alcohol
+  if(a==='light'){s.happy+=0.3}
+  if(a==='normal'){s.happy+=0.6;s.health-=0.2}
+  if(a==='heavy'){s.health-=1.4;s.stress+=0.5}
+  if(a==='daily'){s.health-=3.5;s.stress+=2.5}
+
+  const alcoholCost={none:0,light:1.5,normal:6,heavy:18,daily:48}[a]||0;
+  s.cash-=alcoholCost;
+
+  if((a==='heavy'||a==='daily') && chance(.09)){
+    s.health-=6;
+    s.cash-=rand(10,80);
+    add('warn','飲酒由来体調悪化','肝機能・睡眠・血圧・疲労系の問題が発生。','健康↓');
+  }
+
+  if(a==='daily' && chance(.05)){
+    s.relation-=5;
+    s.stress+=7;
+    add('bad','飲酒トラブルイベント','人間関係や生活リズムに深刻な影響。','生活悪化');
+  }
+
+  if(a==='light' && chance(.03)){
+    s.relation+=2;
+    add('good','交流イベント','適度な飲み会や交流により人間関係が改善。','交流↑');
+  }
+}
+
+function lotteryEngine(year,s,c,add){
+  const style=c.lotteryStyle||'none';
+  const luck=c.luckType||'normal';
+  const buyRate={none:0,light:.012,normal:.028,heavy:.055,addict:.12}[style]||0;
+  const jackpotRate={bad:.0000008,normal:.0000016,good:.000003,chaos:.000004}[luck]||.0000016;
+  const midRate={bad:.002,normal:.004,good:.007,chaos:.01}[luck]||.004;
+  const smallRate={bad:.05,normal:.09,good:.14,chaos:.2}[luck]||.09;
+
+  // yearly spending
+  const spend={none:0,light:1.2,normal:4.8,heavy:18,addict:52}[style]||0;
+  s.cash-=spend;
+  if(style==='addict'){s.stress+=1.5;s.happy+=.4}
+
+  if(chance(smallRate)){
+    const amt=Math.floor(rand(0.3,12)*10)/10;
+    s.cash+=amt;s.happy+=1;
+    add('good','宝くじ小当たり','少額当選で少し気分が上向く。','+'+amt+'万円');
+  }
+
+  if(chance(midRate)){
+    const table=[100,300,500,1000,3000];
+    const amt=table[Math.floor(Math.random()*table.length)];
+    s.cash+=amt;
+    s.happy+=8;
+    s.relation+=style==='addict'?-1:1;
+    add('special','中規模当選イベント',`宝くじで${amt}万円当選。人生に余裕が生まれるが、支出感覚も変化し始める。`,'+'+amt+'万円');
+    if(chance(.35)){
+      s.cash-=amt*rand(.15,.55);
+      add('warn','当選後浪費','車・旅行・趣味・ガジェットなどへの大型支出が発生。','浪費');
+    }
+  }
+
+  if(chance(jackpotRate)){
+    const jackpots=[10000,30000,70000];
+    const amt=jackpots[Math.floor(Math.random()*jackpots.length)];
+    s.cash+=amt;
+    s.happy+=20;
+    s.reputation+=8;
+    add('special','超高額当選','人生逆転級の高額当選が発生。周囲との関係や人生設計に大きな変化。','+'+amt+'万円');
+
+    if(chance(.28)){
+      s.stress+=8;s.relation-=5;
+      add('warn','人間関係変化','親族・知人・SNS経由などで距離感が変化し始める。','対人変化');
+    }
+    if(chance(.33)){
+      const loss=amt*rand(.12,.48);
+      s.cash-=loss;
+      add('bad','高額浪費イベント','資産規模拡大により金銭感覚が崩れ、大型支出や失敗投資が発生。','-'+Math.round(loss)+'万円');
+    }
+    if(chance(.22)){
+      s.health+=4;s.happy+=5;s.freeTime+=5;
+      add('good','人生改善イベント','労働負荷低下や環境改善により、健康と時間に余裕が生まれる。','生活改善');
+    }
+  }
+}
+
+
+function diseaseEngine(year,s,c,jp,hp,fp,add){
+  let risk=0;
+  risk += (s.stress>70?0.05:0);
+  risk += (s.health<45?0.04:0);
+  risk += (c.sleep<5.8?0.04:0);
+  risk += (c.exercise<35?0.03:0);
+  risk += (c.diet<35?0.03:0);
+  risk += (s.age>50?0.03:0);
+  risk += (fp.stress||0)*0.02;
+  risk += (jp.stress||1)*0.01;
+
+  if(chance(risk*0.35)){
+    s.health-=4;s.cash-=rand(8,35);s.stress+=4;
+    add('warn','慢性疲労・不調','睡眠・ストレス・加齢などの影響で慢性的な不調が発生。','体調↓');
+  }
+
+  if(chance(risk*0.22)){
+    s.health-=8;s.cash-=rand(20,120);s.stress+=8;
+    add('bad','生活習慣病イベント','高血圧・糖代謝・脂質系などの問題が発生し、医療費と負荷が増加。','医療費↑');
+  }
+
+  if(chance(risk*0.12)){
+    s.health-=12;s.cash-=rand(40,260);s.freeTime-=5;s.stress+=12;
+    add('bad','メンタル悪化イベント','強いストレスや孤独感により、稼働力と幸福度が低下。','精神負荷');
+  }
+
+  if(s.age>55 && chance(risk*0.06)){
+    s.health-=18;s.cash-=rand(80,600);s.stress+=18;
+    add('bad','重大疾病イベント','大きな病気や手術により、資産・時間・働き方へ大きな影響。','重大病');
+  }
+
+  if((hp.health||0)>0.4 && chance(.04)){
+    s.health+=5;s.stress-=4;
+    add('good','健康習慣リターン','長期の運動・睡眠・食生活改善が効き始める。','健康↑');
+  }
+}
+
+
+function geopoliticalExtremeEngine(year,s,c,macro,add){
+  if(c.m.geo && chance(.035)){
+    const events=[
+      ['台湾有事緊張','半導体・物流・為替が荒れ、製造業と投資市場にショック。','市場↓'],
+      ['ホルムズ海峡危機','原油・電気代・樹脂・輸送費が上昇。車と製造業に逆風。','原油↑'],
+      ['超円安局面','輸入物価が上がり、生活費と旅行費が上昇。','円安'],
+      ['食料価格ショック','食費がじわじわ上がり、低収入世帯ほど負担増。','食費↑']
+    ];
+    const e=events[Math.floor(Math.random()*events.length)];
+    macro.inflation+=rand(2,6); macro.market-=rand(4,14); s.stress+=rand(3,8); s.cash-=rand(10,80);
+    add('news',e[0],e[1],e[2]);
+  }
+}
+function collapseVisualFlag(s,add){
+  if(s.cash+s.invest-s.debt<0 && chance(.18)){
+    s.stress+=8;s.happy-=6;
+    add('bad','人生崩壊警告','純資産マイナス圏。固定費・突発費・依存支出が重なり、生活再設計が必要。','赤警告');
+  }
+  if(s.stress>88 && chance(.18)){
+    s.health-=5;s.freeTime-=4;
+    add('bad','メンタル限界警告','ストレスが危険域。お金以前に稼働力が落ちる可能性。','危険域');
+  }
+}
+
+function comboEvents(year,s,c,macro,jp,rp,hp,fp,add){
+  const urbanJobs=['it','engineer','data','security','finance','consultant','web_marketing','designer','creator','influencer'];
+  const manufacturingJobs=['manufacturing','factory','mechanical','electrical','chemical','quality','research'];
+  const careJobs=['doctor','nurse','care_worker','therapist','childcare'];
+  const serviceJobs=['restaurant','hotel','retail_sales','beauty','driver','logistics'];
+  const localAreas=['rural','aomori','iwate','akita','yamagata','tottori','shimane','kochi','saga','miyazaki','kagoshima'];
+  const bigCity=['tokyo','kanagawa','osaka_pref','osaka','aichi','fukuoka','urban'];
+  if(bigCity.includes(c.area)&&urbanJobs.includes(c.job)&&chance(.045)){
+    s.income*=rand(1.03,1.12);s.stress+=5;s.freeTime-=3;
+    add('good','都市型キャリア加速','大都市の求人・人脈・案件密度により収入機会が増加。ただし自由時間は削られる。','年収↑');
+  }
+  if(bigCity.includes(c.area)&&c.housing==='rent'&&chance(.055)){
+    s.cash-=rand(20,90);s.stress+=5;
+    add('warn','都市部家賃プレッシャー','更新料・家賃上昇・生活密度による固定費圧迫が発生。','固定費↑');
+  }
+  if(localAreas.includes(c.area)&&['driver','logistics','agriculture','factory','care_worker'].includes(c.job)&&chance(.055)){
+    s.income*=rand(1.01,1.06);s.stress-=2;
+    add('good','地方実需職の安定','地域インフラや現場需要により、収入は派手ではないが仕事が残りやすい。','安定↑');
+  }
+  if(localAreas.includes(c.area)&&c.carCost<1.5&&chance(.07)){
+    s.cash-=rand(25,130);s.stress+=6;
+    add('warn','地方車依存コスト','移動に車が必須になり、修理・買替・保険などの負担が発生。','車費↑');
+  }
+  if(manufacturingJobs.includes(c.job)&&c.m.geo&&chance(.08)){
+    s.income*=rand(.94,.99);s.stress+=7;
+    add('bad','製造業サプライチェーン圧迫','原材料・樹脂・物流・電力価格の上昇で事業環境が悪化。','製造業↓');
+  }
+  if(manufacturingJobs.includes(c.job)&&['aichi','shizuoka','osaka_pref','hyogo','shiga','mie','tochigi','gunma'].includes(c.area)&&chance(.045)){
+    s.skill+=4;s.income*=rand(1.02,1.07);
+    add('good','産業集積ボーナス','周辺企業・サプライヤー・技術案件が多く、専門性が収入に反映される。','技術↑');
+  }
+  if(careJobs.includes(c.job)&&s.age>45&&chance(.045)){
+    s.stress+=7;s.health-=3;s.income*=rand(1.00,1.04);
+    add('warn','医療福祉の慢性負荷','需要は安定する一方、身体的・精神的負担が蓄積。','健康↓');
+  }
+  if(serviceJobs.includes(c.job)&&macro.inflation>5&&chance(.06)){
+    s.income*=rand(.94,.99);s.stress+=6;
+    add('bad','サービス業コスト高','物価高で客単価・人件費・材料費のバランスが崩れる。','利益↓');
+  }
+  if(['freelance','owner','startup_founder','artist','influencer'].includes(c.job)&&chance(.05)){
+    let swing=rand(-140,260);s.cash+=swing;s.reputation+=swing>0?6:-3;s.stress+=swing<0?8:2;
+    add(swing>0?'good':'warn','不安定収入イベント',swing>0?'案件・売上・発信が当たり収入増。':'案件減・広告費・制作費で資金繰りが悪化。',swing>0?'収益↑':'資金繰り↓');
+  }
+  if(fp.kids&&s.age>=35&&s.age<=55&&chance(.055)){
+    s.cash-=rand(25,140);s.freeTime-=5;s.happy+=2;s.stress+=5;
+    add('warn','教育・進学イベント','塾、習い事、進学、端末購入など教育関連支出が増加。','教育費↑');
+  }
+  if((c.family==='divorced1'||c.family==='divorced2kids')&&chance(.05)){
+    s.cash-=rand(25,95);s.stress+=7;s.relation-=2;
+    add('warn','養育費・面会調整イベント','養育費、面会、予定調整などでお金と精神コストが発生。','養育費↑');
+  }
+  if((c.family==='remarried'||c.family==='remarried_kids')&&chance(.045)){
+    s.relation+=rand(-4,8);s.stress+=rand(0,5);
+    add('news','再婚家庭バランスイベント','家族関係の調整により幸福度とストレスが同時に揺れる。','関係変動');
+  }
+  if((c.family==='support'||c.family==='care_double')&&s.age>45&&chance(.08)){
+    s.cash-=rand(40,180);s.freeTime-=7;s.stress+=10;s.care+=8;
+    add('warn','介護・実家対応イベント','通院、手続き、帰省、住宅対応などで時間と支出が増える。','介護↑');
+  }
+  if(c.hobby==='camera'&&['kyoto','nara','osaka_pref','hyogo','tokyo','hokkaido','okinawa'].includes(c.area)&&chance(.04)){
+    s.reputation+=5;s.happy+=5;s.cash+=rand(0,45);
+    add('good','撮影資産化イベント','地域の撮影スポットやイベントを活かし、発信・作品・副収入につながる。','信用↑');
+  }
+  if(c.hobby==='car'&&rp.car>1.0&&chance(.05)){
+    s.happy+=4;s.cash-=rand(20,120);s.stress+=3;
+    add('warn','車趣味×地方移動イベント','車の価値は高いが、維持・修理・遠征費も膨らむ。','車費↑');
+  }
+  if(c.hobby==='code'&&['it','engineer','data','security','manufacturing','research','office'].includes(c.job)&&chance(.055)){
+    s.skill+=6;s.aiAdapt+=8;s.cash+=rand(10,120);
+    add('good','個人開発シナジー','本業知識とAI/開発スキルが結びつき、副業・効率化・評価につながる。','AI↑');
+  }
+  if(['fitness','running','hiking','sports'].includes(c.hobby)&&s.age>45&&chance(.045)){
+    s.health+=5;s.stress-=4;
+    add('good','健康投資リターン','運動習慣が医療費・ストレス・稼働力の防衛に効く。','健康↑');
+  }
+  if(['idol','collect','fashion','gourmet','travel'].includes(c.hobby)&&c.spend>65&&chance(.05)){
+    s.cash-=rand(30,160);s.happy+=3;s.stress+=4;
+    add('warn','趣味支出スパイク','満足度は上がるが、単発の大型支出で資産形成が鈍る。','支出↑');
+  }
+}
+
+let s={age:c.age,income:c.income,cash:c.cash,invest:c.invest,debt:c.debt,health:c.health,stress:34,happy:58,skill:40+c.learn*.35,aiAdapt:22+c.learn*.34,relation:42+c.social*.3,reputation:25,freeTime:55,careerRisk:30,care:0,startup:0,snsPower:0};let jp=jobProfile[c.job]||jobProfile.office, rp=regionProfile[c.area]||regionProfile.local, hp=hobbyProfile[c.hobby]||hobbyProfile.quiet, fp=familyProfile[c.family]||familyProfile.single;
+s.income*=jp.income*rp.wage;
+s.relation+=fp.relation*20;
+s.stress+=fp.stress*20;
+let macro={inflation:2,market:5,interest:.8,ai:5,unemployment:3.1};let rs=[],evs=[];const fc=fp?({single:1,married:1.32,kids1:1.62,kids2:1.95,kids3:2.32,divorced0:1.12,divorced1:1.45,divorced2:1.22,divorced2kids:1.68,single_parent1:1.58,single_parent2:1.98,remarried:1.42,remarried_kids:1.92,support:1.25,care_double:2.05}[c.family]||1):1,ac=rp.cost,hc={rent:1,mortgage:1.22,own:.72,parents:.54}[c.housing],jr=(jp.stable||1)*(jp.shock||1);for(let year=2026;s.age<=c.endAge;year++,s.age++){let ev=[];let add=(type,title,body,impact='')=>ev.push({type,title,body,impact,year,age:s.age});macro.ai+=rand(1.2,3.1)*mm.ai;macro.inflation=clamp(rand(.6,3.8)*mm.inf+(year>2035&&c.m.collapse?1.8:0),-1,13);macro.interest=clamp(macro.interest+rand(-.18,.32)+(macro.inflation>5?.25:0),0,7);macro.unemployment=clamp(macro.unemployment+rand(-.2,.45)+(macro.ai>60?.12:0),2,15);macro.market=(c.m.bubble&&year<2034?10:5)*mm.mkt+rand(-10*mm.vol,12*mm.vol);if(c.m.geo&&chance(.13)){macro.inflation+=rand(3,8);add('news','地政学ショック','原油・物流・為替が荒れ、生活費と製造コストが上昇。','生活費↑')}if(c.m.bubble&&year>=2034&&year<2038&&chance(.42)){macro.market-=rand(25,48);add('bad','バブル崩壊','資産価格が急落。','投資↓')}let growth=({public:1.009,police_fire:1.010,office:1.014,admin:1.011,hr:1.013,manager:1.018,sales:1.018,retail_sales:1.010,manufacturing:1.012,factory:1.010,mechanical:1.016,electrical:1.017,chemical:1.015,quality:1.012,research:1.017,construction_engineer:1.016,it:1.028,engineer:1.030,data:1.032,security:1.034,designer:1.020,creator:1.018,game:1.020,web_marketing:1.022,doctor:1.020,nurse:1.014,pharma:1.012,care_worker:1.010,therapist:1.012,teacher:1.010,childcare:1.009,university:1.012,finance:1.016,insurance:1.014,accountant:1.016,law:1.017,consultant:1.022,realestate:1.015,driver:1.010,logistics:1.011,restaurant:1.010,hotel:1.012,beauty:1.012,guard:1.008,cleaning:1.008,agriculture:1.010,freelance:rand(.96,1.08),owner:rand(.92,1.12),startup_founder:rand(.88,1.18),artist:rand(.90,1.12),influencer:rand(.85,1.20),investor:rand(.80,1.22),parttime:1.006,none:.985}[c.job]||1.012)*jp.retire;let aiBonus=(['it','engineer','data','security','web_marketing','game'].includes(c.job)||c.hobby==='code'||s.aiAdapt>65)?1+macro.ai/(1450*jp.ai):1-macro.ai/(3300/(jp.ai||1));if(c.m.ai&&macro.ai>55){if(s.aiAdapt>60){s.income*=1.045;s.skill+=3;add('good','AI活用側へ','生産性と市場価値が上昇。','年収↑')}else{s.income*=.94;s.careerRisk+=9;s.stress+=7;add('bad','AI代替圧力','仕事の価値が下がる。','リスク↑')}}s.income*=growth*aiBonus*(s.age>58?.985:1)*(s.age>65?.78:1);if(chance(.02*jr*mm.event)){s.income*=rand(.62,.86);s.stress+=13;s.careerRisk+=12;add('bad','収入ショック','不況・案件減で収入低下。','年収↓')}if(chance(.045*(c.learn+c.grit)/120)){s.income*=rand(1.03,1.10);s.skill+=4;s.reputation+=3;add('good','スキル評価アップ','学習と継続が信用へ変換。','スキル↑')}if(c.m.startup&&chance(.06*mm.start*(c.sidePower+20)/80)){let g=rand(-120,260);s.cash+=g;s.startup+=g>0?8:3;s.stress+=g<0?10:2;add(g>0?'good':'warn','起業・副業イベント',g>0?'小さな事業収益が発生。':'試作・広告費で資金が削られる。',g>0?'現金↑':'現金↓')}if((c.m.sns||c.sns==='active'||c.sns==='viral')&&chance((.035+(hp.sns||0)*.025)*mm.sns)){if(chance(.72)){let g=rand(10,120);s.cash+=g;s.reputation+=rand(5,16);s.snsPower+=8;s.happy+=4;add('good','SNSバズ','信用・収益・人脈が増える。','信用↑')}else{s.reputation-=rand(8,22);s.stress+=14;add('bad','SNS炎上','精神的コストが発生。','ストレス↑')}}let childExtra=(fp.childCost||0)*(s.age<62?1:0);let divorceExtra=(fp.divorceCost||0);let carAdjusted=c.carCost*12*rp.car;let annual=(c.cost*12*fc*ac*hc+c.insurance*12+carAdjusted+c.mortgage*12+(hp.cost||18)*(.75+c.spend/85)+childExtra+divorceExtra)*(1+macro.inflation/100);if(c.m.fp)annual*=.96;if(c.m.fire)annual*=.90;if(c.housing==='mortgage')s.debt=Math.max(0,s.debt-c.mortgage*12*.62);s.freeTime+=rand(-3,2)-(familyProfile[c.family].time)-(c.job==='owner'?3:0)+(c.m.fire?.8:0);s.skill+=c.learn/90+(hp.skill||0);s.aiAdapt+=c.learn/120+(hp.ai||0);s.health+=(c.exercise-50)/70+(c.diet-50)/90+(c.sleep-6.4)*.85-(s.age>48?.45:.18)-s.stress/650+(hp.health||0);s.stress+=rand(-2.5,3.1)*jp.stress+(annual>s.income*.72?4:0)+(macro.unemployment>7?2:0)-(c.mental-50)/35+fp.stress*2;s.happy+=rand(-2,2)+(s.freeTime-50)/70+(s.relation-50)/85-(s.stress-50)/90+(c.m.fire?.5:0)+(hp.happy||0)-fp.lonely;s.relation+=(c.social-50)/115-(s.stress>70?1.1:0)+(hp.social||0)+rp.social*.03;let tax=.20+Math.min(.17,s.income/4800)+(c.m.collapse?.03:0);let netIncome=s.income*(1-tax);let addInv=Math.max(0,netIncome*c.investRate*mm.safe);s.cash+=netIncome-annual-addInv;s.invest=Math.max(0,s.invest*(1+(macro.market/100)*(.75+c.risk/72))+addInv);if(s.cash<0){s.debt+=Math.abs(s.cash)*(1+macro.interest/100);s.cash=0;s.stress+=7;add('bad','キャッシュ不足','支出過多で負債化。','負債↑')}if(s.debt>0&&s.cash>120){let repay=Math.min(s.debt,s.cash*.13);s.debt-=repay;s.cash-=repay}s.debt*=1+macro.interest/100*.38;if(s.age>50&&chance(.05*mm.health*jp.stress/rp.medical)){s.cash-=rand(25,190);s.health-=rand(3,10);s.stress+=9;add('warn','健康イベント','医療費・体力低下が発生。','健康↓')}if(s.age>53&&(familyProfile[c.family].care || chance(familyProfile[c.family].careProb*mm.event))){s.cash-=rand(30,180);s.care+=9;s.freeTime-=6;s.stress+=12;add('warn','親介護・家族支援','お金と時間の負荷が増す。','時間↓')}if(chance((.038+(hp.risk||0)*.03)*mm.event*rp.disaster)){s.cash-=rand(20,240);s.stress+=6;add('bad','突発支出','修理・冠婚葬祭などの出費。','現金↓')}if(s.stress>78){s.health-=3.2;s.happy-=5;s.skill-=1;add('bad','慢性ストレス','健康・幸福度が低下。','健康↓')}collapseVisualFlag(s,add);['health','stress','happy','skill','aiAdapt','relation','reputation','freeTime','careerRisk','care','startup','snsPower'].forEach(k=>s[k]=clamp(s[k],0,100));let net=s.cash+s.invest-s.debt, fire=clamp(net/(annual*25)*100,0,220), survival=clamp((s.cash/(annual/12*6))*45+s.health*.25+(100-s.stress)*.25,0,100), dark=clamp((100-s.health)*.25+s.stress*.35+s.careerRisk*.22+s.care*.18,0,100);rs.push({year,age:s.age,income:s.income,cost:annual,cash:s.cash,invest:s.invest,debt:s.debt,net,health:s.health,stress:s.stress,happy:s.happy,skill:s.skill,aiAdapt:s.aiAdapt,relation:s.relation,reputation:s.reputation,freeTime:s.freeTime,careerRisk:s.careerRisk,care:s.care,startup:s.startup,snsPower:s.snsPower,fire,survival,dark,inflation:macro.inflation,market:macro.market,interest:macro.interest,ai:macro.ai,unemployment:macro.unemployment,events:ev.length});ev.forEach(e=>evs.push({...e,net}))}return {rows:rs,events:evs,variant}}
+async function runSim(){let c=conf(),res=simulate(c);rows=res.rows;events=res.events;render(rows,events,c);await runApiAnalysis(c,rows,events)}
+
+
+
+
+function cleanApiKey(raw){
+  let k=String(raw||'');
+  k=k.replace(/\u3000/g,' ');
+  k=k.replace(/[\r\n\t ]+/g,'');
+  k=k.replace(/^Bearer/i,'');
+  k=k.replace(/[“”"']/g,'');
+  const m=k.match(/sk-[A-Za-z0-9_\-]+/);
+  return m?m[0]:k;
+}
+function validateApiKey(k){
+  if(!k) return 'APIキーが未入力です。';
+  if(!k.startsWith('sk-')) return 'APIキーは通常 sk- から始まります。余計な文字が入っていないか確認してください。';
+  if(/[^\x20-\x7E]/.test(k)) return 'APIキーに全角文字や見えない特殊文字が混ざっています。';
+  return '';
+}
+async function runApiAnalysis(c,rs,evs){
+  const mode=$('apiMode')?.value||'off';
+  const last=rs.at(-1);
+  if(mode==='off'){
+    apiStatus.innerHTML='APIなしモード：内部ロジックのみで診断しています。';
+    renderLocalAdvisor(c,rs,evs,'APIなしモードのローカルAI風診断');
+    apiCards.innerHTML=[
+      ['簡易診断', last.net>3000?'資産形成は比較的良好':'資産形成に改善余地あり', last.net>3000?'固定費を維持しつつ、健康と自由時間を守る設計が有効です。':'投資率、固定費、収入成長、健康維持のどこかを改善すると結果が変わります。'],
+      ['最大リスク', last.dark>65?'健康・ストレス・介護系':'家計・市場変動系', last.dark>65?'お金だけでなく稼働力低下が資産形成に響く可能性があります。':'投資下落や突発費に備えた生活防衛資金が重要です。'],
+      ['API利用時', 'AIキャラ相談が強化可能', 'APIキーを入れると、より自然な相談文を生成します。通信失敗時は自動でローカル診断に戻ります。']
+    ].map(x=>`<div class="box"><small>${x[0]}</small><b>${x[1]}</b><div class="note">${x[2]}</div></div>`).join('');
+    return;
+  }
+  const key=cleanApiKey($('apiKey')?.value);
+  const keyError=validateApiKey(key);
+  if(keyError){
+    apiStatus.innerHTML='<span class="warn">'+escapeHtml(keyError)+'</span>';
+    renderLocalAdvisor(c,rs,evs,'APIキー未入力のため、ローカルAI風診断を表示');
+    apiCards.innerHTML='';
+    return;
+  }
+  apiStatus.innerHTML='OpenAI APIでAI未来診断を生成中... 最大25秒でタイムアウトします。';
+  if(window.advisorStatus) advisorStatus.innerHTML='AIキャラクターが人生プランを検証中...';
+  if(window.advisorText) advisorText.innerHTML='';
+  apiCards.innerHTML='';
+  try{
+    const model=$('apiModel')?.value||'gpt-4.1-mini';
+    const summary=makeSummary(c,rs,evs);
+
+    const diagPrompt='あなたはFP兼ゲームイベント設計者です。次の結果を日本語JSONだけで診断してください。schema={"overall":"","future_news":[{"year":2040,"headline":"","effect":""}],"risks":[{"name":"","reason":"","action":""}],"fp_advice":[{"theme":"","advice":""}],"game_events":[{"title":"","condition":"","effect":""}]} 入力='+JSON.stringify(summary);
+    const diag=await callOpenAIJson(key,model,diagPrompt,25000);
+
+    apiStatus.innerHTML='<b>AI総合診断：</b> '+escapeHtml(diag.overall||'生成されました。');
+    const cards=[];
+    (diag.future_news||[]).slice(0,4).forEach(n=>cards.push(['未来ニュース '+(n.year||''),n.headline||'',n.effect||'']));
+    (diag.risks||[]).slice(0,4).forEach(r=>cards.push(['リスク: '+(r.name||''),r.reason||'',r.action||'']));
+    (diag.fp_advice||[]).slice(0,4).forEach(a=>cards.push(['FP助言: '+(a.theme||''),a.advice||'','']));
+    (diag.game_events||[]).slice(0,4).forEach(g=>cards.push(['追加イベント: '+(g.title||''),g.condition||'',g.effect||'']));
+    apiCards.innerHTML=cards.map(x=>`<div class="box"><small>${escapeHtml(x[0])}</small><b>${escapeHtml(x[1])}</b><div class="note">${escapeHtml(x[2])}</div></div>`).join('');
+
+    const advisorPrompt=`人生シミュレーションゲーム内のAIキャラクターとして、以下の人生プランを検証し、日本語プレーンテキストで800〜1400字程度の助言をしてください。
+キャラクター:${$('advisorMode')?.value||'council'} / 口調:${$('advisorTone')?.value||'friendly'}
+必ず、強み、危険点、10年以内にやること、老後/FIRE、AI適応、病気・宝くじ・ギャンブル・飲酒のコメント、最後の一言を含める。
+金融商品を断定推奨せず、簡易シミュレーションであることも添える。
+入力=${JSON.stringify(summary)}`;
+    const txt=await callOpenAIText(key,model,advisorPrompt,30000);
+    if(window.advisorStatus) advisorStatus.innerHTML='<b>AIキャラクター相談結果</b>';
+    if(window.advisorText) advisorText.innerHTML='<div class="event special"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.7">'+escapeHtml(txt)+'</pre></div>';
+    await generateLiveAndBio(key,model,summary,evs,last);
+    await generateAdvancedReports(key,model,summary,evs);
+
+  }catch(e){
+    apiStatus.innerHTML='<div class="errorBox"><b>API取得に失敗しました。</b><br>'+escapeHtml(e.message)+'<br><br>file://で開いている場合、ブラウザ側で通信が止まることがあります。下の「ローカル起動方法」を確認してください。<br>今回は自動でローカルAI風診断を表示します。</div>';
+    renderLocalAdvisor(c,rs,evs,'API通信失敗のため、ローカルAI風診断を表示');
+  }
+}
+function makeSummary(c,rs,evs){
+  const last=rs.at(-1);
+  return {
+    modes:Object.keys(c.m).filter(k=>c.m[k]).map(k=>modes[k][0]),
+    ageStart:c.age,ageEnd:c.endAge,job:c.job,area:c.area,family:c.family,hobby:c.hobby,sns:c.sns,
+    gambling:c.gambling,alcohol:c.alcohol,lotteryStyle:c.lotteryStyle,luckType:c.luckType,
+    income:Math.round(c.income),cash:Math.round(c.cash),invest:Math.round(c.invest),debt:Math.round(c.debt),
+    finalNetWorth:Math.round(last.net),finalCash:Math.round(last.cash),finalInvest:Math.round(last.invest),finalDebt:Math.round(last.debt),
+    finalHealth:Math.round(last.health),finalHappy:Math.round(last.happy),finalStress:Math.round(last.stress),
+    fireIndex:Math.round(last.fire),survival:Math.round(last.survival),dark:Math.round(last.dark),aiAdapt:Math.round(last.aiAdapt),
+    majorEvents:evs.slice(-16).map(e=>({year:e.year,age:e.age,title:e.title,impact:e.impact,type:e.type}))
+  };
+}
+function renderLocalAdvisor(c,rs,evs,title){
+  if(!window.advisorStatus||!window.advisorText) return;
+  const last=rs.at(-1);
+  const risk=[];
+  if(last.dark>65) risk.push('健康・ストレス・介護の負荷が高め');
+  if(last.fire<60) risk.push('FIRE指数が低く、老後資金に余裕が少なめ');
+  if(last.aiAdapt<55) risk.push('AI時代への適応が弱め');
+  if(last.net<0) risk.push('純資産がマイナス圏');
+  if(c.gambling==='heavy'||c.gambling==='addict') risk.push('ギャンブル支出が人生を壊す可能性');
+  if(c.alcohol==='heavy'||c.alcohol==='daily') risk.push('飲酒による健康・人間関係リスク');
+  if(!risk.length) risk.push('大きな破綻要因は少ないが、油断すると固定費が効いてくる');
+  const strength=[];
+  if(last.net>3000) strength.push('資産形成は比較的強い');
+  if(last.health>60) strength.push('健康資本が残っている');
+  if(last.aiAdapt>65) strength.push('AI活用側に回れる可能性が高い');
+  if(last.happy>60) strength.push('幸福度が比較的高い');
+  if(!strength.length) strength.push('まだ改善余地が大きく、伸びしろはある');
+  const text=`${title}
+
+【AIキャラ相談：ローカル診断版】
+
+■この人生プランの強み
+${strength.map(x=>'・'+x).join('\n')}
+
+■危険なポイント
+${risk.map(x=>'・'+x).join('\n')}
+
+■10年以内にやるべきこと
+・生活防衛資金を確保し、突発支出・病気・収入ショックへの耐性を作る
+・固定費、車、趣味、ギャンブル、飲酒などの継続コストを見直す
+・AIやスキル学習を継続し、収入源を1本に依存しすぎない
+・健康診断、睡眠、運動を軽視しない。健康は最大の資産
+
+■老後/FIRE面
+最終FIRE指数は ${Math.round(last.fire)}。100に近いほど生活費25年分に近づきます。
+
+■AI時代への適応
+AI適応度は ${Math.round(last.aiAdapt)}。低い場合は、AIツール活用、個人開発、業務効率化、副業スキル化を進めると人生分岐が変わります。
+
+■最後に一言
+人生は資産額だけのゲームではありません。金、健康、時間、人間関係、そして変な運。この全部が同時に殴ってくるのが現実です。`;
+  advisorStatus.innerHTML='<b>'+escapeHtml(title)+'</b>';
+  advisorText.innerHTML='<div class="event special"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.7">'+escapeHtml(text)+'</pre></div>'; renderLocalLive(makeSummary(c,rs,evs),evs); renderLocalBio(makeSummary(c,rs,evs),evs); const sm=makeSummary(c,rs,evs); const dg=calcDangerIndexes(sm); if(window.expertsText){expertsText.innerHTML='<div class="event special"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.75">'+escapeHtml(generateLocalExperts(sm,dg))+'</pre></div>'; expertsStatus.innerHTML='ローカル専門家会議';} if(window.forecastText){forecastText.innerHTML='<div class="event news"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.75">'+escapeHtml(generateLocalForecast(sm,dg))+'</pre></div>'; forecastStatus.innerHTML='ローカル未来予測';}
+}
+async function callOpenAIJson(key,model,prompt,timeoutMs){
+  const res=await fetchWithTimeout('https://api.openai.com/v1/chat/completions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+    body:JSON.stringify({model,messages:[{role:'system',content:'Return only valid JSON. No markdown.'},{role:'user',content:prompt}],temperature:.75})
+  },timeoutMs);
+  if(!res.ok){const txt=await res.text();throw new Error('APIエラー '+res.status+' '+txt.slice(0,220));}
+  const data=await res.json();
+  return JSON.parse(data.choices?.[0]?.message?.content||'{}');
+}
+async function callOpenAIText(key,model,prompt,timeoutMs){
+  const res=await fetchWithTimeout('https://api.openai.com/v1/chat/completions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+    body:JSON.stringify({model,messages:[{role:'system',content:'あなたはゲーム内AIアドバイザーです。実用的だが断定しすぎない助言をします。'},{role:'user',content:prompt}],temperature:.85})
+  },timeoutMs);
+  if(!res.ok){const txt=await res.text();throw new Error('APIエラー '+res.status+' '+txt.slice(0,220));}
+  const data=await res.json();
+  return data.choices?.[0]?.message?.content||'';
+}
+async function fetchWithTimeout(url,options,timeoutMs){
+  const controller=new AbortController();
+  const id=setTimeout(()=>controller.abort(),timeoutMs||25000);
+  try{return await fetch(url,{...options,signal:controller.signal});}
+  catch(e){if(e.name==='AbortError') throw new Error('タイムアウトしました。APIキー、通信、CORS、ローカルfile起動を確認してください。'); throw e;}
+  finally{clearTimeout(id);}
+}
+async function testApiConnection(){
+  const key=cleanApiKey($('apiKey')?.value);
+  const model=$('apiModel')?.value||'gpt-4.1-mini';
+  const keyError=validateApiKey(key); if(keyError){apiDebug.innerHTML='<span class="warn">'+escapeHtml(keyError)+'</span>';return;}
+  apiDebug.innerHTML='API接続テスト中...';
+  try{
+    const txt=await callOpenAIText(key,model,'「接続成功」とだけ返してください。',15000);
+    apiDebug.innerHTML='<div class="okBox">API接続成功：'+escapeHtml(txt)+'</div>';
+  }catch(e){
+    apiDebug.innerHTML='<div class="errorBox">API接続失敗：'+escapeHtml(e.message)+'<br>file://で開いている場合は、ローカルサーバー起動を試してください。</div>';
+  }
+}
+function showLocalHelp(){
+  apiDebug.innerHTML='<div class="okBox"><b>ローカルサーバー起動方法</b><br>1. ファイルをDownloadsに置く<br>2. コマンドプロンプトで以下を実行<br><code>cd %USERPROFILE%\\\\Downloads</code><br><code>python -m http.server 8000</code><br>3. ブラウザで <code>http://localhost:8000/ファイル名.html</code> を開く<br><br>※APIキーをGitHub Pages等に埋め込むのは避けてください。</div>';
+}
+
+async function generateLiveAndBio(key,model,summary,evs,last){
+  const important=evs.filter(e=>['bad','warn','news','special'].includes(e.type)).slice(-20);
+  const livePrompt=`人生シミュレーションの重要イベントを、ニュース速報＋ゲーム実況風に日本語で出力してください。
+条件:
+- 500〜900字
+- 皮肉は少しだけ
+- ただし現実的な助言も含める
+- イベントを時系列っぽく扱う
+- 資産、健康、AI、地政学、依存、飲酒、宝くじがあれば触れる
+入力=${JSON.stringify({summary,important})}`;
+  const bioPrompt=`人生シミュレーションの最終結果から「AI人生履歴書」を日本語で作ってください。
+条件:
+- 900〜1500字
+- 見出し付き
+- 主な人生年表
+- 主要な成功要因
+- 破綻/危機要因
+- 健康・人間関係・仕事・お金の総括
+- 次回プレイ時の改善点
+- これは簡易シミュレーションである旨を添える
+入力=${JSON.stringify({summary,important})}`;
+  try{
+    if(window.liveStatus) liveStatus.innerHTML='AI実況を生成中...';
+    const live=await callOpenAIText(key,model,livePrompt,25000);
+    if(window.liveStatus) liveStatus.innerHTML='<b>AI実況生成完了</b>';
+    if(window.liveText) liveText.innerHTML='<div class="event news"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.7">'+escapeHtml(live)+'</pre></div>';
+  }catch(e){
+    renderLocalLive(summary,important);
+  }
+  try{
+    if(window.bioStatus) bioStatus.innerHTML='AI人生履歴書を生成中...';
+    const bio=await callOpenAIText(key,model,bioPrompt,30000);
+    if(window.bioStatus) bioStatus.innerHTML='<b>AI人生履歴書生成完了</b>';
+    if(window.bioText) bioText.innerHTML='<div class="event special"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.7">'+escapeHtml(bio)+'</pre></div>';
+  }catch(e){
+    renderLocalBio(summary,important);
+  }
+}
+function renderLocalLive(summary,important){
+  if(!window.liveStatus||!window.liveText) return;
+  liveStatus.innerHTML='ローカル実況版を表示';
+  const lines=important.slice(-10).map(e=>`【${e.year}年/${e.age}歳】${e.title}：${e.impact||''}`).join('\\n');
+  liveText.innerHTML='<div class="event news"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.7">'+escapeHtml(`【AI実況：ローカル版】\\n\\n${lines||'大きなイベントは少なめ。平穏に見えて、固定費と健康だけは静かに効いてきます。'}\\n\\n総評：人生は派手な一撃より、固定費・健康・ストレスの継続ダメージが怖いです。`)+'</pre></div>';
+}
+function renderLocalBio(summary,important){
+  if(!window.bioStatus||!window.bioText) return;
+  bioStatus.innerHTML='ローカル人生履歴書版を表示';
+  const lines=important.slice(-12).map(e=>`・${e.year}年 ${e.title}`).join('\\n');
+  const text=`【AI人生履歴書：ローカル版】
+
+■最終結果
+純資産：${summary.finalNetWorth}万円
+健康：${summary.finalHealth}
+幸福度：${summary.finalHappy}
+ストレス：${summary.finalStress}
+FIRE指数：${summary.fireIndex}
+AI適応：${summary.aiAdapt}
+
+■主な人生年表
+${lines||'・大きなイベントは少なめ'}
+
+■総括
+この人生は、資産・健康・AI適応・固定費のバランスで結果が大きく変わります。特に健康とストレスは、後半に資産形成力そのものを削るため、単なるHPではなく「稼働資本」として見る必要があります。
+
+■次回改善点
+固定費、依存支出、飲酒、ギャンブル、車、住宅、投資率、AI学習を調整すると、かなり違う世界線になります。
+
+※これは簡易シミュレーションです。実際の判断は専門家への確認をおすすめします。`;
+  bioText.innerHTML='<div class="event special"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.7">'+escapeHtml(text)+'</pre></div>';
+}
+
+function calcDangerIndexes(summary){
+  return {
+    healthCollapse: Math.min(100, Math.max(0,40 + (100-summary.finalHealth)*0.6 + summary.finalStress*0.4)),
+    aiRisk: Math.min(100, Math.max(0,70 - summary.aiAdapt + ((summary.job||'').includes('事務')?20:0))),
+    loneliness: Math.min(100, Math.max(0,50 + (summary.family==='独身'?20:0) + (summary.finalHappy<40?20:0))),
+    addiction: Math.min(100, Math.max(0,(summary.gambling==='addict'?60:0)+(summary.alcohol==='daily'?40:0))),
+    fireFailure: Math.min(100, Math.max(0,100-summary.fireIndex))
+  };
+}
+
+async function generateAdvancedReports(key,model,summary,events){
+  const danger=calcDangerIndexes(summary);
+
+  if(window.forecastCards){
+    forecastCards.innerHTML = Object.entries(danger).map(([k,v])=>{
+      const jp={
+        healthCollapse:'健康崩壊指数',
+        aiRisk:'AI失業指数',
+        loneliness:'孤独化指数',
+        addiction:'依存症指数',
+        fireFailure:'老後詰み指数'
+      }[k]||k;
+      return `<div class="box"><small>${jp}</small><b>${Math.round(v)}</b><div class="note">${v>75?'危険域':v>45?'注意':'比較的安定'}</div></div>`;
+    }).join('');
+  }
+
+  const expertsPrompt = `あなたは複数AI専門家による人生分析会議システムです。
+以下の専門家が順番にコメントしてください。
+
+- 超堅実FP
+- 健康アナリスト
+- 地政学アナリスト
+- AI時代分析官
+- 心理分析官
+- FIRE狂
+- 人生メンター
+
+条件:
+- 日本語
+- 1500〜3000字
+- かなり具体的
+- 数字を使う
+- 人生分岐点を分析
+- 固定費・健康・AI・地政学・依存症・幸福度を分析
+- 専門家同士が軽く反論してもよい
+- 最後に「最重要改善ポイントTOP5」を出力
+
+入力:
+${JSON.stringify({summary,danger,events:events.slice(-25)})}`;
+
+  const futurePrompt = `人生シミュレーション未来予測AIです。
+2030〜2060年代に起こりうる未来イベントを、ユーザー人生に関連付けて分析してください。
+
+条件:
+- 日本語
+- 1200〜2500字
+- 地政学
+- AI失業
+- 医療費
+- 円安
+- インフレ
+- 健康
+- FIRE
+- 孤独
+- 老後
+- 資産
+を分析。
+
+さらに、
+「この人生最大の分岐点」
+「最悪シナリオ」
+「最良シナリオ」
+を出してください。
+
+入力:
+${JSON.stringify({summary,danger,events:events.slice(-25)})}`;
+
+  try{
+    if(window.expertsStatus) expertsStatus.innerHTML='AI専門家会議を生成中...';
+    const expertText = await callOpenAIText(key,model,expertsPrompt,45000);
+    if(window.expertsStatus) expertsStatus.innerHTML='<b>AI専門家会議 完了</b>';
+    if(window.expertsText){
+      expertsText.innerHTML='<div class="event special"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.75">'+escapeHtml(expertText)+'</pre></div>';
+    }
+  }catch(e){
+    if(window.expertsStatus) expertsStatus.innerHTML='ローカル専門家会議';
+    if(window.expertsText){
+      expertsText.innerHTML='<div class="event special"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.75">'+escapeHtml(generateLocalExperts(summary,danger))+'</pre></div>';
+    }
+  }
+
+  try{
+    if(window.forecastStatus) forecastStatus.innerHTML='未来予測を生成中...';
+    const forecast = await callOpenAIText(key,model,futurePrompt,45000);
+    if(window.forecastStatus) forecastStatus.innerHTML='<b>未来予測 完了</b>';
+    if(window.forecastText){
+      forecastText.innerHTML='<div class="event news"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.75">'+escapeHtml(forecast)+'</pre></div>';
+    }
+  }catch(e){
+    if(window.forecastStatus) forecastStatus.innerHTML='ローカル未来予測';
+    if(window.forecastText){
+      forecastText.innerHTML='<div class="event news"><pre style="white-space:pre-wrap;margin:0;font-family:inherit;line-height:1.75">'+escapeHtml(generateLocalForecast(summary,danger))+'</pre></div>';
+    }
+  }
+}
+
+function generateLocalExperts(summary,danger){
+return `【AI専門家会議：ローカル版】
+
+■超堅実FP
+固定費と健康コストが人生後半に効いてきます。
+
+■健康アナリスト
+健康崩壊指数 ${Math.round(danger.healthCollapse)}。
+
+■地政学アナリスト
+円安・資源高・電気代上昇に注意。
+
+■AI時代分析官
+AI失業指数 ${Math.round(danger.aiRisk)}。
+
+■心理分析官
+幸福度低下は依存や浪費へ繋がる可能性。
+
+■FIRE狂
+固定費！！ここ削れば世界変わります！！
+
+■人生メンター
+幸福度を削りすぎると人生そのものが苦しくなります。
+
+【最重要改善ポイントTOP5】
+1. 健康維持
+2. 固定費最適化
+3. AI学習
+4. 依存コスト管理
+5. 孤独化対策`;
+}
+
+function generateLocalForecast(summary,danger){
+return `【ローカル未来予測】
+
+2030年代：
+AI自動化が加速。
+
+2040年代：
+医療費・介護負担増。
+
+2050年代：
+健康と孤独が幸福度へ直結。
+
+【最大分岐点】
+40〜55歳。
+
+【最悪シナリオ】
+健康悪化→収入低下→依存支出→資産減少。
+
+【最良シナリオ】
+AI活用＋健康維持＋固定費最適化。`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+
+function runCompare(){let c=conf(),runs=[simulate(c,'base'),simulate(c,'safe'),simulate(c,'aggressive'),simulate(c,'skill')];compareResult.innerHTML=runs.map(r=>{let l=r.rows.at(-1);return `<div class="box"><small>${{base:'現在設定',safe:'堅実世界線',aggressive:'攻撃投資世界線',skill:'学習・副業強化世界線'}[r.variant]}</small><b>${yen(l.net)}</b><div class="note">幸福:${Math.round(l.happy)} 健康:${Math.round(l.health)} FIRE:${Math.round(l.fire)}</div><div class="meter"><span style="width:${clamp(l.fire,0,100)}%"></span></div></div>`}).join('');render(runs[0].rows,runs[0].events,c);tab('compare',document.querySelectorAll('.tab')[4])}
+function render(rs,evs,c){let l=rs.at(-1),max=Math.max(...rs.map(r=>r.net)),min=Math.min(...rs.map(r=>r.net));let rank=l.net>10000&&l.happy>62?'S+':l.net>7000?'S':l.net>4000?'A':l.net>1800?'B':l.net>0?'C':'D';let ending={ 'S+':'資産・健康・自由時間・AI適応が揃った最強人生OSエンド',S:'老後安全圏を大きく超えた資産形成成功エンド',A:'かなり堅実。大きな危機にも耐えやすいエンド',B:'普通以上。固定費と健康を整えるとさらに強いエンド',C:'改善余地あり。支出・収入・健康が勝負',D:'破綻リスク大。早期の防衛策が必要'}[rank];$('rank').textContent=rank;$('ending').textContent=ending;ticker.innerHTML=`<span>${miss()?'入力補完あり':'速報'}:</span> ${Object.keys(c.m).filter(k=>c.m[k]).map(k=>modes[k][0]).join(' × ')} / ${l.age}歳時点の純資産 ${yen(l.net)}。${miss()?` 未入力${miss()}項目は標準値で補完。`:''}`;runBadge.textContent='last run '+new Date().toLocaleTimeString();kpis.innerHTML=[['最終純資産',yen(l.net),'最大 '+yen(max)+' / 最小 '+yen(min)],['FIRE指数',Math.round(l.fire),'100で生活費25年分'],['サバイバル力',Math.round(l.survival),'現金・健康・低ストレス'],['ダーク指数',Math.round(l.dark),'高いほど危険'],['AI適応',Math.round(l.aiAdapt),'AI未来耐性'],['幸福度',Math.round(l.happy),bar(l.happy)],['健康',Math.round(l.health),bar(l.health)],['ストレス',Math.round(l.stress),bar(l.stress)],['信用/発信',Math.round(l.reputation),bar(l.reputation)],['自由時間',Math.round(l.freeTime),bar(l.freeTime)]].map(x=>`<div class="box"><small>${x[0]}</small><b>${x[1]}</b><div class="note">${x[2]}</div></div>`).join('');function bar(v){return `<div class="meter"><span style="width:${clamp(v,0,100)}%"></span></div>`}renderTimeline(rs);renderVisual(rs,evs,l);drawLine('assetChart',rs,[['net','純資産'],['cash','現金'],['invest','投資'],['debt','負債']],'資産推移');drawLine('lifeChart',rs,[['health','健康'],['happy','幸福'],['stress','ストレス'],['freeTime','自由時間']],'人生コンディション');drawLine('riskChart',rs,[['survival','サバイバル'],['dark','ダーク'],['careerRisk','キャリア'],['care','介護']],'リスクレーダー');drawLine('macroChart',rs,[['inflation','インフレ'],['market','市場'],['interest','金利'],['unemployment','失業率']],'マクロ経済');drawLine('specialChart',rs,[['aiAdapt','AI適応'],['reputation','信用'],['startup','起業'],['snsPower','SNS'],['fire','FIRE']],'特殊能力');adviceCards.innerHTML=[['家計防衛',l.survival>70?'良好':'要改善',l.survival>70?'生活防衛力は十分。':'現金比率・固定費・負債を見直すと安定性が上がります。'],['老後/FIRE',l.fire>100?'到達圏':'未到達',l.fire>100?'年間支出25年分に到達。':'投資率、支出、収入増の3点が重要。'],['AI未来耐性',l.aiAdapt>65?'強い':'弱め',l.aiAdapt>65?'AI活用側に回れる可能性が高いです。':'学習時間と実装経験を増やすほどキャリア防衛。'],['健康資本',l.health>60?'維持圏':'警戒',l.health>60?'健康資本は残っています。':'医療費・稼働低下に波及しやすい状態。'],['入力精度',miss()===0?'高い':`未入力 ${miss()}項目`,miss()===0?'全主要項目が入力済み。':'未入力は標準値補完のため仮説寄りです。']].map(x=>`<div class="box"><small>${x[0]}</small><b>${x[1]}</b><div class="note">${x[2]}</div></div>`).join('');log.innerHTML=`<div class="event special"><div class="eventTop"><span class="year">ENDING / ${l.age}歳</span><span class="pill">Rank ${rank}</span></div><b>${ending}</b><br>純資産 ${yen(l.net)} / 健康 ${Math.round(l.health)} / 幸福 ${Math.round(l.happy)} / FIRE ${Math.round(l.fire)}</div>`+evs.slice().reverse().map(e=>`<div class="event ${e.type}"><div class="eventTop"><span class="year">${e.year}年 / ${e.age}歳</span><span class="pill">${e.impact||yen(e.net)}</span></div><b>${e.title}</b><br>${e.body}</div>`).join('');yearTable.innerHTML='<tr><th>年</th><th>年齢</th><th>年収</th><th>支出</th><th>純資産</th><th>健康</th><th>幸福</th><th>ストレス</th><th>AI</th><th>FIRE</th><th>イベント</th></tr>'+rs.map(r=>`<tr><td>${r.year}</td><td>${r.age}</td><td>${yen(r.income)}</td><td>${yen(r.cost)}</td><td>${yen(r.net)}</td><td>${Math.round(r.health)}</td><td>${Math.round(r.happy)}</td><td>${Math.round(r.stress)}</td><td>${Math.round(r.aiAdapt)}</td><td>${Math.round(r.fire)}</td><td>${r.events}</td></tr>`).join('')}
+function renderVisual(rs,evs,l){let phases=[['20-34','形成期',rs.filter(r=>r.age<35)],['35-49','拡張期',rs.filter(r=>r.age>=35&&r.age<50)],['50-64','防衛期',rs.filter(r=>r.age>=50&&r.age<65)],['65+','老後期',rs.filter(r=>r.age>=65)]];phaseMap.innerHTML=phases.map(p=>{let a=p[2],avg=a.length?a.reduce((x,y)=>x+y.net,0)/a.length:0;return `<div class="phase"><b>${p[0]}</b><small>${p[1]}</small><br>${a.length?yen(avg):'-'}</div>`}).join('');let icons=[];if(l.dark>70)icons.push('🔥 高負荷');if(l.health<45)icons.push('🏥 健康警戒');if(l.fire>100)icons.push('🏝 FIRE圏');if(l.aiAdapt>70)icons.push('🤖 AI強者');if(l.care>45)icons.push('👪 家族負荷');if(l.reputation>60)icons.push('📡 信用資産');if(l.net<0)icons.push('💸 純資産マイナス');if(!icons.length)icons=['🟦 標準安定'];riskIcons.innerHTML=icons.map(i=>`<div class="icon">${i}</div>`).join('');drawRadar('radarChart',[['資産',clamp(l.net/8000*100,0,100)],['健康',l.health],['幸福',l.happy],['AI',l.aiAdapt],['信用',l.reputation],['自由',l.freeTime]]);let cnt={good:0,bad:0,warn:0,news:0,special:0};evs.forEach(e=>cnt[e.type]=(cnt[e.type]||0)+1);drawBars('impactChart',[['成功',cnt.good],['危機',cnt.bad],['警告',cnt.warn],['ニュース',cnt.news],['特殊',cnt.special]],'イベント分類')}
+function renderTimeline(rs){let max=Math.max(...rs.map(r=>Math.abs(r.net)),100);timeline.innerHTML=rs.map(r=>{let h=10+Math.min(78,Math.abs(r.net)/max*78),col=r.net<0?'linear-gradient(180deg,var(--red),rgba(255,96,117,.25))':r.dark>70?'linear-gradient(180deg,var(--yellow),rgba(255,209,102,.22))':'linear-gradient(180deg,var(--blue),rgba(105,210,255,.25))';return `<div class="tick" title="${r.year} ${yen(r.net)}" style="height:${h}px;background:${col}"></div>`}).join('')}
+function drawLine(id,rs,series,title){let c=$(id),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#070c1b';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(255,255,255,.10)';for(let i=0;i<5;i++){let y=38+i*(H-72)/4;ctx.beginPath();ctx.moveTo(48,y);ctx.lineTo(W-22,y);ctx.stroke()}let vals=[];series.forEach(s=>rs.forEach(r=>vals.push(r[s[0]])));let min=Math.min(...vals,0),max=Math.max(...vals,100);if(max===min)max=min+1;let colors=['#69d2ff','#66f0aa','#ff6075','#ffd166','#a98bff','#00f5d4'],x=i=>48+i*(W-80)/(rs.length-1),y=v=>H-30-(v-min)/(max-min)*(H-76);series.forEach((s,si)=>{ctx.strokeStyle=colors[si%colors.length];ctx.lineWidth=2.6;ctx.beginPath();rs.forEach((r,i)=>{if(i===0)ctx.moveTo(x(i),y(r[s[0]]));else ctx.lineTo(x(i),y(r[s[0]]))});ctx.stroke();ctx.fillStyle=colors[si%colors.length];ctx.fillRect(54+(si%4)*118,12+Math.floor(si/4)*18,10,10);ctx.fillStyle='#dce7ff';ctx.font='12px sans-serif';ctx.fillText(s[1],69+(si%4)*118,22+Math.floor(si/4)*18)});ctx.fillStyle='#eef5ff';ctx.font='15px sans-serif';ctx.fillText(title,48,H-8)}
+function drawRadar(id,data){let c=$(id),ctx=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2+8,R=95;ctx.clearRect(0,0,W,H);ctx.fillStyle='#070c1b';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(255,255,255,.12)';for(let r=1;r<=4;r++){ctx.beginPath();for(let i=0;i<data.length;i++){let a=-Math.PI/2+i*2*Math.PI/data.length,x=cx+Math.cos(a)*R*r/4,y=cy+Math.sin(a)*R*r/4;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.stroke()}ctx.beginPath();data.forEach((d,i)=>{let a=-Math.PI/2+i*2*Math.PI/data.length,x=cx+Math.cos(a)*R*d[1]/100,y=cy+Math.sin(a)*R*d[1]/100;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.closePath();ctx.fillStyle='rgba(105,210,255,.24)';ctx.fill();ctx.strokeStyle='#69d2ff';ctx.lineWidth=3;ctx.stroke();data.forEach((d,i)=>{let a=-Math.PI/2+i*2*Math.PI/data.length;ctx.fillStyle='#dce8ff';ctx.font='13px sans-serif';ctx.fillText(d[0],cx+Math.cos(a)*(R+28)-18,cy+Math.sin(a)*(R+28))});ctx.fillStyle='#eef5ff';ctx.font='15px sans-serif';ctx.fillText('能力バランス',38,26)}
+function drawBars(id,data,title){let c=$(id),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#070c1b';ctx.fillRect(0,0,W,H);let max=Math.max(...data.map(d=>d[1]),1),bw=(W-90)/data.length;data.forEach((d,i)=>{let h=(H-80)*d[1]/max,x=50+i*bw+10,y=H-38-h;ctx.fillStyle=['#66f0aa','#ff6075','#ffd166','#a98bff','#00f5d4'][i];ctx.fillRect(x,y,bw-20,h);ctx.fillStyle='#dce8ff';ctx.font='12px sans-serif';ctx.fillText(d[0],x,H-18);ctx.fillText(d[1],x,y-6)});ctx.fillStyle='#eef5ff';ctx.font='15px sans-serif';ctx.fillText(title,38,26)}
+function sample(){let v={age:35,endAge:85,income:450,cash:180,invest:80,debt:0,cost:22,investRate:10,insurance:1,carCost:2.5,mortgage:0,sleep:6.5};Object.entries(v).forEach(([k,val])=>$(k).value=val);area.value='local';family.value='single';housing.value='rent';job.value='office';hobby.value='quiet';sns.value='light'}
+function clearInputs(){['age','endAge','income','cash','invest','debt','cost','investRate','insurance','carCost','mortgage','sleep'].forEach(id=>$(id).value='');['area','family','housing','job','hobby','sns'].forEach(id=>$(id).value='')}
+function exportCSV(){if(!rows.length)runSim();let keys=Object.keys(rows[0]),csv=[keys.join(',')].concat(rows.map(r=>keys.map(k=>Math.round((r[k]+Number.EPSILON)*100)/100).join(','))).join('\n');let blob=new Blob([csv],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='life_matrix_ultimate_v2.csv';a.click()}
+init();
+</script>
+</body>
+</html>
